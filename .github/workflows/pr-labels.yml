@@ -1,0 +1,47 @@
+name: PR labels
+
+# The write token belongs only to this default-branch workflow. Never check out a PR
+# or consume its artifacts; derive the labels from current GitHub metadata.
+on:
+  workflow_run:
+    workflows: ['PR checks']
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-labels-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  labels:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }} # default branch, not workflow_run.head_sha
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { labelChanges } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/pr-metadata.mjs`);
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+            // workflow_run.pull_requests can be empty for forks. Only label open PRs at the checked head.
+            if (!run.head_repository) return;
+            const prs = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'open', head: `${run.head_repository.owner.login}:${run.head_branch}`,
+            });
+            for (const pr of prs) {
+              if (pr.head.repo?.id !== run.head_repository.id || pr.head.sha !== run.head_sha) continue;
+              const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number });
+              const { add, remove } = labelChanges(pr.title, files.map(f => f.filename), pr.labels.map(l => l.name));
+              const target = { owner, repo, issue_number: pr.number };
+              if (add.length) await github.rest.issues.addLabels({ ...target, labels: add });
+              for (const name of remove) await github.rest.issues.removeLabel({ ...target, name });
+            }
