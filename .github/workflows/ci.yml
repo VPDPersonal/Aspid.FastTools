@@ -9,7 +9,7 @@ name: CI
 on:
   pull_request:
     # The default types plus the label events, so that adding or removing `unity-quick` reruns the checks. A label that
-    # pr-checks.yml sets with GITHUB_TOKEN starts no workflow; any label a person changes reruns the checks, and the
+    # pr-labels.yml sets with GITHUB_TOKEN starts no workflow; any label a person changes reruns the checks, and the
     # Unity tests only when `unity-quick` changes what they must cover (see the Unity plan job).
     types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
