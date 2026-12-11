@@ -2,14 +2,17 @@
   "dependencies": {
     "com.unity.burst": "2.0.0",
     "com.unity.ide.rider": "3.0.40",
-    "com.unity.inputsystem": "1.20.1",
+    "com.unity.inputsystem": "6.7.0",
     "com.unity.mathematics": "1.4.0",
-    "com.unity.pipeline": "0.9.0-exp.1",
-    "com.unity.test-framework": "1.8.0",
+    "com.unity.pipeline": "1.0.1",
+    "com.unity.test-framework": "1.9.0",
     "com.unity.modules.audio": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.localizationruntime": "1.0.0",
     "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.smartstrings": "1.0.0",
+    "com.unity.modules.spritemask": "1.0.0",
     "com.unity.modules.uielements": "1.0.0"
   },
   "testables": [

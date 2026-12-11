@@ -132,6 +132,14 @@ namespace Aspid.FastTools.Tests.Editors.VisualElements
             bool ICustomStyle.TryGetValue<T>(CustomStyleProperty<T> property, out T value) =>
                 Unsupported(out value);
 
+#if UNITY_6000_7_OR_NEWER
+            public bool TryGetValue(CustomStyleProperty<Length> property, out Length value) =>
+                Unsupported(out value);
+
+            bool ICustomStyle.TryGetValue<TEnum>(CustomStyleProperty<StyleEnum<TEnum>> property, out StyleEnum<TEnum> value) =>
+                Unsupported(out value);
+#endif
+
             private static bool Unsupported<T>(out T value)
             {
                 value = default;

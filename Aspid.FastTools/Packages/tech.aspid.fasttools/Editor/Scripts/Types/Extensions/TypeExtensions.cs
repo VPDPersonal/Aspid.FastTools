@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using System.Reflection;
+using Aspid.FastTools.Editors;
 using System.Text.RegularExpressions;
 
 // ReSharper disable once CheckNamespace
@@ -171,12 +172,14 @@ namespace Aspid.FastTools.Types.Editors
         // A plugin DLL may declare UnityEngine or System namespaces too, so only the Editor's own assemblies count.
         private static bool IsEditorBuiltIn(Assembly assembly)
         {
-            if (assembly.IsDynamic || string.IsNullOrEmpty(assembly.Location)) return false;
+            if (assembly.IsDynamic) return false;
 
-            var editorPath = Path.GetFullPath(EditorApplication.applicationContentsPath) + Path.DirectorySeparatorChar;
-            var assemblyPath = Path.GetFullPath(assembly.Location);
+            var assemblyPath = assembly.GetAssemblyPath();
+            if (string.IsNullOrEmpty(assemblyPath)) return false;
 
-            return assemblyPath.StartsWith(editorPath, StringComparison.OrdinalIgnoreCase);
+            var editorPath = $"{Path.GetFullPath(EditorApplication.applicationContentsPath)}{Path.DirectorySeparatorChar}";
+            return Path.GetFullPath(assemblyPath)
+                .StartsWith(editorPath, StringComparison.OrdinalIgnoreCase);
         }
 
         private static string GetDeclarationPattern(bool isEnum, string typeName) => isEnum
