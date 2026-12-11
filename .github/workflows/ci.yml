@@ -316,7 +316,7 @@ jobs:
           QUICK: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'unity-quick') }}
           # Unity 2022 LTS and every Unity 6000.x line. Keep the Unity 6.0 baseline after the package minimum.
           # The first version is the minimum of package.json: scripts/check-unity-minimum.mjs checks it.
-          UNITY_VERSIONS: 2022.3.62f3 6000.0.53f1 6000.1.17f1 6000.2.15f1 6000.3.26f1 6000.4.12f1 6000.5.11f1 6000.6.5f1
+          UNITY_VERSIONS: 2022.3.62f3 6000.0.53f1 6000.1.17f1 6000.2.15f1 6000.3.26f1 6000.4.12f1 6000.5.11f1 6000.6.5f1 6000.7.0f1
         run: |
           read -ra versions <<<"$UNITY_VERSIONS"
           tested=all
@@ -402,6 +402,8 @@ jobs:
         unity: ${{ fromJSON(needs.unity-plan.outputs.versions) }}
     env:
       UNITY_VERSION: ${{ matrix.unity }}
+      # Unity 6.7 images start at GameCI 4. The CLI defaults to GameCI 3 when customImage is empty.
+      GAMECI_EDITOR_IMAGE: ${{ startsWith(matrix.unity, '6000.7.') && format('unityci/editor:ubuntu-{0}-linux-il2cpp-4', matrix.unity) || '' }}
       # The game-ci CLI that game-ci/unity-test-runner v4.4.0 runs, pinned by version and archive checksum. No name
       # here starts with GAME_CI: the CLI reads such variables as its own options and stops on unknown ones.
       GAMECI_VERSION: v0.1.72
@@ -448,7 +450,7 @@ jobs:
           log="$RUNNER_TEMP/activate.log"
           for attempt in 1 2; do
             "$GAMECI" activate --engine=unity ci-unity-project --engineVersion="$UNITY_VERSION" \
-              --targetPlatform=StandaloneLinux64 2>&1 | tee "$log"
+              --targetPlatform=StandaloneLinux64 --customImage="$GAMECI_EDITOR_IMAGE" 2>&1 | tee "$log"
             if grep -q "Successfully updated UnityEntitlementLicense.xml" "$log"; then
               exit 0
             fi
@@ -474,7 +476,7 @@ jobs:
         run: &unity-pass |
           run_pass() {
             "$GAMECI" test --docker --engine=unity ci-unity-project --testPlatforms=editmode \
-              --engineVersion="$UNITY_VERSION" --artifactsPath="unity-test-results/$PASS" \
+              --engineVersion="$UNITY_VERSION" --customImage="$GAMECI_EDITOR_IMAGE" --artifactsPath="unity-test-results/$PASS" \
               --customParameters="-aspidFastToolsStrictSetup $PASS_PARAMETERS" \
               --dockerEnv="$(printf 'SKIP_ACTIVATION=true\nCOVERAGE_ENABLED=false')"
           }
@@ -517,7 +519,7 @@ jobs:
         run: |
           log="$RUNNER_TEMP/return-license.log"
           "$GAMECI" return-license --engine=unity ci-unity-project --engineVersion="$UNITY_VERSION" \
-            --targetPlatform=StandaloneLinux64 2>&1 | tee "$log"
+            --targetPlatform=StandaloneLinux64 --customImage="$GAMECI_EDITOR_IMAGE" 2>&1 | tee "$log"
           if ! grep -q "Successfully returned the entitlement license" "$log"; then
             echo "::warning::The Unity seat may still be taken; see the return log above."
             exit 1
