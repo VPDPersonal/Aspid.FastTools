@@ -53,7 +53,7 @@ Type type = _componentType; // implicit conversion
 ## Remarks
 
 A script asset exists only for a top-level, non-generic class in a file of the same name, or for a
-[`MonoBehaviour`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/MonoBehaviour.html) or [`ScriptableObject`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/ScriptableObject.html) in a DLL, matched by
+[`MonoBehaviour`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/MonoBehaviour.html) or [`ScriptableObject`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/ScriptableObject.html) in a DLL, matched by
 namespace and name; use [`SerializableType`](Aspid.FastTools.Types.SerializableType.md) for other types. A player keeps only the name and
 resolves it as [`SerializableType`](Aspid.FastTools.Types.SerializableType.md) does.
 

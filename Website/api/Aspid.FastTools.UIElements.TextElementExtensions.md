@@ -11,7 +11,7 @@ pagination_next: null
 Namespace: [Aspid.FastTools.UIElements](Aspid.FastTools.UIElements.md)  
 Assembly: Aspid.FastTools.dll  
 
-Provides extension methods for [`TextElement`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.html).
+Provides extension methods for [`TextElement`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.html).
 
 ```csharp
 public static class TextElementExtensions
@@ -27,7 +27,7 @@ public static class TextElementExtensions
 
 ### SetDisplayTooltipWhenElided\<T\>\(T, bool\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetDisplayTooltipWhenElided__1___0_System_Boolean_}
 
-Sets [`displayTooltipWhenElided`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement-displayTooltipWhenElided.html).
+Sets [`displayTooltipWhenElided`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement-displayTooltipWhenElided.html).
 
 ```csharp
 public static T SetDisplayTooltipWhenElided<T>(this T element, bool value) where T : TextElement
@@ -57,7 +57,7 @@ The element type.
 
 ### SetEmojiFallbackSupport\<T\>\(T, bool\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetEmojiFallbackSupport__1___0_System_Boolean_}
 
-Sets [`emojiFallbackSupport`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement-emojiFallbackSupport.html).
+Sets [`emojiFallbackSupport`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement-emojiFallbackSupport.html).
 
 ```csharp
 public static T SetEmojiFallbackSupport<T>(this T element, bool value) where T : TextElement
@@ -87,7 +87,7 @@ The element type.
 
 ### SetEnableRichText\<T\>\(T, bool\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetEnableRichText__1___0_System_Boolean_}
 
-Sets [`enableRichText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement-enableRichText.html).
+Sets [`enableRichText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement-enableRichText.html).
 
 ```csharp
 public static T SetEnableRichText<T>(this T element, bool value) where T : TextElement
@@ -117,7 +117,7 @@ The element type.
 
 ### SetParseEscapeSequences\<T\>\(T, bool\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetParseEscapeSequences__1___0_System_Boolean_}
 
-Sets [`parseEscapeSequences`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement-parseEscapeSequences.html).
+Sets [`parseEscapeSequences`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement-parseEscapeSequences.html).
 
 ```csharp
 public static T SetParseEscapeSequences<T>(this T element, bool value) where T : TextElement
@@ -147,7 +147,7 @@ The element type.
 
 ### SetTextSelf\<T\>\(T, string\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_String_}
 
-Sets [`text`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement-text.html).
+Sets [`text`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement-text.html).
 
 ```csharp
 public static T SetTextSelf<T>(this T element, string value) where T : TextElement
@@ -177,7 +177,7 @@ The element type.
 
 ### SetTextSelf\<T\>\(T, int\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_Int32_}
 
-Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, int value) where T : TextElement
@@ -211,7 +211,7 @@ Allocates a string while the element is not attached to a panel.
 
 ### SetTextSelf\<T\>\(T, long\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_Int64_}
 
-Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, long value) where T : TextElement
@@ -245,7 +245,7 @@ Allocates a string while the element is not attached to a panel.
 
 ### SetTextSelf\<T\>\(T, ulong\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_UInt64_}
 
-Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, ulong value) where T : TextElement
@@ -279,7 +279,7 @@ Allocates a string while the element is not attached to a panel.
 
 ### SetTextSelf\<T\>\(T, float, string\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_Single_System_String_}
 
-Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text to a number via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, float value, string format = null) where T : TextElement
@@ -317,7 +317,7 @@ Allocates a string while the element is not attached to a panel.
 
 ### SetTextSelf\<T\>\(T, ReadOnlySpan\<char\>\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_ReadOnlySpan_System_Char__}
 
-Sets the text from a character span via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text from a character span via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, ReadOnlySpan<char> value) where T : TextElement
@@ -351,7 +351,7 @@ Allocates a string while the element is not attached to a panel.
 
 ### SetTextSelf\<T\>\(T, StringBuilder\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_Text_StringBuilder_}
 
-Sets the text from a [`StringBuilder`](https://learn.microsoft.com/dotnet/api/system.text.stringbuilder) via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text from a [`StringBuilder`](https://learn.microsoft.com/dotnet/api/system.text.stringbuilder) via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, StringBuilder value) where T : TextElement
@@ -385,7 +385,7 @@ Allocates a string while the element is not attached to a panel.
 
 ### SetTextSelf\<T\>\(T, char\[\], int, int\) {#Aspid_FastTools_UIElements_TextElementExtensions_SetTextSelf__1___0_System_Char___System_Int32_System_Int32_}
 
-Sets the text from a slice of a character array via [`SetText`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
+Sets the text from a slice of a character array via [`SetText`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.TextElement.SetText.html), without allocating a string.
 
 ```csharp
 public static T SetTextSelf<T>(this T element, char[] value, int start, int length) where T : TextElement
