@@ -599,7 +599,7 @@ The style to modify.
 
 `value` StyleList\<FilterFunction\>
 
-The effects to apply behind the element on a screen space panel.
+The effects to apply behind the element. Rendering requires a screen-space panel and URP.
 
 #### Returns
 

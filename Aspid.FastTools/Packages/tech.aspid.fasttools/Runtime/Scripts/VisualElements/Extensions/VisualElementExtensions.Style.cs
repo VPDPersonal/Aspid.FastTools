@@ -1010,7 +1010,7 @@ namespace Aspid.FastTools.UIElements
         /// </remarks>
         /// <typeparam name="T">The element type.</typeparam>
         /// <param name="element">The element to modify.</param>
-        /// <param name="value">The effects to apply behind the element on a screen space panel.</param>
+        /// <param name="value">The effects to apply behind the element. Rendering requires a screen-space panel and URP.</param>
         /// <returns>The element, for chaining.</returns>
         public static T SetBackdropFilter<T>(
             this T element,

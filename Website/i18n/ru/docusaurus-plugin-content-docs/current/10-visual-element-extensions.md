@@ -34,6 +34,8 @@ log.SetTextSelf(buffer, start, length);  // фрагмент char[]
 
 Пока элемент не подключён к панели, они задают строку: она выделяет память, а Unity не пишет предупреждение. Голый <code lang="csharp">null</code> в 6000.6 не компилируется; приведите его: <code lang="csharp">SetTextSelf((string)null)</code>.
 
+С Unity 6000.6.7f1 метод <code lang="csharp">scrollView.SetTouchScrollDirection(direction)</code> задаёт направление сенсорной прокрутки.
+
 Полный список расширений — в [справочнике API](https://vpdpersonal.github.io/Aspid.FastTools/ru/api/Aspid.FastTools.UIElements).
 
 > [!NOTE]
@@ -72,30 +74,39 @@ log.SetTextSelf(buffer, start, length);  // фрагмент char[]
 
 Остальные методы стилей работают по схожему принципу. Полный список — в [справочнике API](https://vpdpersonal.github.io/Aspid.FastTools/ru/api/Aspid.FastTools.UIElements.VisualElementExtensions).
 
-### Раскладка и эффекты в Unity 6.7
+### Интервалы, порядок наложения и тени
 
-<code lang="function">SetGap</code> задаёт расстояние между дочерними элементами flex-контейнера. Передайте одно значение для обеих осей или укажите каждую ось по имени, как в примере. Чтобы изменить одну ось, используйте <code lang="function">SetRowGap</code> или <code lang="function">SetColumnGap</code>.
+Начиная с Unity 6.7 эти методы можно вызвать у элемента или у его <code lang="csharp">style</code>.
+
+| Вызов | Задаёт |
+|---|---|
+| <code lang="csharp">SetGap(8)</code> | 8 px между рядами и между столбцами |
+| <code lang="csharp">SetGap(8, 12)</code> | 8 px между рядами, 12 px между столбцами |
+| <code lang="csharp">SetRowGap(8)</code> | Только интервал между рядами |
+| <code lang="csharp">SetColumnGap(12)</code> | Только интервал между столбцами |
+
+Чтобы поднять карточку над соседями с нулевым z-index и добавить тень, объедините вызовы в цепочку.
 
 ```csharp
-#if UNITY_6000_7_OR_NEWER
-var toolbar = new VisualElement()
-    .SetFlexDirection(FlexDirection.Row)
-    .SetFlexWrap(Wrap.Wrap)
-    .SetGap(row: 8, column: 12);
-#endif
+card.SetZIndex(1)
+    .SetBoxShadow(shadow);
 ```
 
-<code lang="function">SetZIndex</code> меняет порядок наложения элементов. Внутри одного контекста наложения элементы с большим значением рисуются поверх элементов с меньшим. <code lang="csharp">StyleKeyword.Auto</code> оставляет элемент в обычном порядке наложения. <code lang="function">SetBoxShadow</code> задаёт тень по форме блока элемента. Чтобы сбросить значение, заданное из кода, и снова использовать значение из USS, передайте <code lang="csharp">StyleKeyword.Null</code>.
+Чтобы снова брать z-index из USS, вызовите <code lang="csharp">card.SetZIndex(StyleKeyword.Null)</code>.
 
-<code lang="function">SetAnimationNames</code> задаёт список клипов <code lang="class-name">UIAnimationClip</code>. Для настройки клипов используйте <code lang="function">SetAnimationDuration</code>, <code lang="function">SetAnimationDelay</code>, <code lang="function">SetAnimationDirection</code>, <code lang="function">SetAnimationIterationCount</code> и <code lang="function">SetAnimationPlayStates</code>. Каждый метод задаёт соответствующий список целиком. При настройке нескольких клипов сохраняйте одинаковый порядок во всех списках.
+### Клипы анимации
 
-Эти методы доступны на элементе и на его <code lang="csharp">style</code>. Существующий <code lang="csharp">SetDisplay(DisplayStyle.Grid)</code> также принимает значение экспериментальной раскладки Grid из Unity 6.7.
+Эти методы доступны с Unity 6.7. Каждый вызов заменяет один список. Передавайте настройки в порядке клипов, а длительность и задержку указывайте в секундах.
 
-### Фильтр фона и сенсорная прокрутка в Unity 6.6
+```csharp
+card.SetAnimationNames(clips)
+    .SetAnimationDuration(seconds)
+    .SetAnimationDelay(delays);
+```
 
-Начиная с Unity 6.6, <code lang="function">SetBackdropFilter</code> применяет <code lang="csharp">StyleList&lt;FilterFunction&gt;</code> к области позади элемента на панели в режиме Screen Space. Для эффектов на самом элементе используйте <code lang="function">SetFilter</code>.
+### Фильтры фона
 
-<code lang="function">SetTouchScrollDirection</code> для <code lang="class-name">ScrollView</code> доступен с Unity 6000.6.7f1. Если ваш код поддерживает ранние патчи Unity 6.6, добавьте в определение вашей сборки запись `versionDefines` для Unity с выражением `6000.6.7f1` и оберните вызов проверкой этого символа. Встроенный `UNITY_6000_6_OR_NEWER` охватывает и патчи без этого API.
+Начиная с Unity 6.6 вызов <code lang="csharp">card.SetBackdropFilter(filters)</code> применяет фильтры к области за карточкой. Для отрисовки эффекта нужны URP и панель в режиме Screen Space. Чтобы применить фильтры к самой карточке, используйте <code lang="csharp">card.SetFilter(filters)</code>.
 
 ### Цвет из строки и ассеты из Resources
 
@@ -108,7 +119,7 @@ var toolbar = new VisualElement()
 
 <code lang="function">SetBackgroundImage</code> принимает также <code lang="class-name">Sprite</code> или <code lang="class-name">VectorImage</code>: <code lang="csharp">icon.SetBackgroundImage(sprite)</code>. Чтобы убрать фон, передайте <code lang="csharp">StyleKeyword.None</code>: голый <code lang="csharp">null</code> не компилируется.
 
-В Unity 6.7 градиент можно передать через <code lang="csharp">element.SetBackgroundImage(Background.FromGradient(gradient))</code>. Тип <code lang="class-name">BackgroundGradient</code> из Unity описывает градиент и его цветовые точки.
+С Unity 6.7 градиент можно задать вызовом <code lang="csharp">card.SetBackgroundImage(Background.FromGradient(gradient))</code>.
 
 ### Жирный и курсив
 
@@ -130,12 +141,6 @@ var toolbar = new VisualElement()
 | До — Unity API | После — FastTools |
 |---|---|
 | <pre lang="csharp"><code>if (evt.customStyle.TryGetValue(&#10;        ThemeProperty, out var raw)&#10;    &amp;&amp; Enum.TryParse(raw,&#10;        ignoreCase: true,&#10;        out PreviewTheme theme))&#10;    ApplyTheme(theme);</code></pre> | <pre lang="csharp"><code>if (evt.customStyle.TryGetByEnum(&#10;        ThemeProperty,&#10;        out PreviewTheme theme))&#10;    ApplyTheme(theme);</code></pre> |
-
-В Unity 6.7 появились перегрузки <code lang="function">TryGetValue</code> для собственных свойств типов <code lang="class-name">Length</code> и <code lang="csharp">StyleEnum&lt;T&gt;</code>. Для таких свойств используйте эти перегрузки. <code lang="function">TryGetByEnum</code> разбирает существующее строковое свойство <code lang="csharp">CustomStyleProperty&lt;string&gt;</code>.
-
-## Снимок элемента
-
-Чтобы снять изображение элемента, прикреплённого к панели, в Unity 6.7 используйте <code lang="function">CaptureToRenderTexture</code> или редакторский <code lang="function">CaptureToPNG</code>. Освободите полученную текстуру, когда она больше не нужна.
 
 ## USS-классы и таблицы стилей
 

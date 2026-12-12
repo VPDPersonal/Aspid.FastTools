@@ -12,7 +12,7 @@
 ### Добавлено
 
 - В Unity 6.7 и новее расширения для `IStyle` и `VisualElement` задают интервалы между элементами, порядок наложения, тень блока и списки анимаций. ([#591](https://github.com/VPDPersonal/Aspid.FastTools/pull/591))
-- Метод `SetBackdropFilter` для панелей Screen Space доступен с Unity 6.6, а `SetTouchScrollDirection` для `ScrollView` — с Unity 6000.6.7f1. ([#591](https://github.com/VPDPersonal/Aspid.FastTools/pull/591))
+- Метод `SetBackdropFilter` для панелей Screen Space в URP доступен с Unity 6.6, а `SetTouchScrollDirection` для `ScrollView` — с Unity 6000.6.7f1. ([#591](https://github.com/VPDPersonal/Aspid.FastTools/pull/591))
 
 ## [1.1.0] — 2026-11-26
 
