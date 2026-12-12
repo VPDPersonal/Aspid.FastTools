@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- UI Toolkit extensions for gaps, stacking order, box shadows and animation lists on `IStyle` and `VisualElement` in Unity 6.7 and later.
-- `SetBackdropFilter` for screen space panels from Unity 6.6 and `SetTouchScrollDirection` for `ScrollView` from Unity 6000.6.7f1.
+- UI Toolkit extensions for gaps, stacking order, box shadows and animation lists on `IStyle` and `VisualElement` in Unity 6.7 and later. ([#591](https://github.com/VPDPersonal/Aspid.FastTools/pull/591))
+- `SetBackdropFilter` for screen space panels from Unity 6.6 and `SetTouchScrollDirection` for `ScrollView` from Unity 6000.6.7f1. ([#591](https://github.com/VPDPersonal/Aspid.FastTools/pull/591))
 
 ## [1.1.0] — 2026-11-26
 
