@@ -48,13 +48,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="${2:-$(sed -n 's/^ *UNITY_VERSIONS: \([^ ]*\).*/\1/p' "$ROOT/.github/workflows/ci.yml")}"
 EDITOR_DIR="/Applications/Unity/Hub/Editor/$VERSION"
 UNITY="$EDITOR_DIR/Unity.app/Contents/MacOS/Unity"
-HUB="/Applications/Unity Hub.app/Contents/MacOS/Unity Hub"
 PRODUCT="PlayerBuildCheck"
 BUNDLE_ID="tech.aspid.fasttools.playerbuildcheck"
 PLAYER_TIMEOUT=120
 
 if [ ! -x "$UNITY" ]; then
-  echo "error: Unity $VERSION is not installed: \"$HUB\" -- --headless install --version $VERSION" >&2
+  echo "error: Unity $VERSION is not installed: unity install $VERSION" >&2
   exit 1
 fi
 
@@ -76,8 +75,13 @@ missing_module() {
   case "$1" in
     mac-mono) ;;
     mac-il2cpp-minimal | mac-il2cpp-high)
-      ls -d "$EDITOR_DIR/Unity.app/Contents/PlaybackEngines/MacStandaloneSupport/Variations/"*il2cpp* >/dev/null 2>&1 ||
-        echo "mac-il2cpp" ;;
+      local root
+      for root in "$EDITOR_DIR" "$EDITOR_DIR/Unity.app/Contents"; do
+        if compgen -G "$root/PlaybackEngines/MacStandaloneSupport/Variations/*il2cpp*" >/dev/null; then
+          return 0
+        fi
+      done
+      echo "mac-il2cpp" ;;
     ios-sim)
       [ -d "$EDITOR_DIR/PlaybackEngines/iOSSupport" ] || [ -d "$EDITOR_DIR/Unity.app/Contents/PlaybackEngines/iOSSupport" ] ||
         echo "ios" ;;
@@ -89,7 +93,7 @@ for target in "${requested[@]}"; do
   module="$(missing_module "$target")"
   if [ -n "$module" ]; then
     SKIPPED+=("$target")
-    echo "skip $target: needs the Unity module $module: \"$HUB\" -- --headless install-modules --version $VERSION --module $module" >&2
+    echo "skip $target: needs the Unity module $module: unity install-modules --editor-version $VERSION --module $module" >&2
   elif [ "$target" = "ios-sim" ]; then
     if xcrun simctl help >/dev/null 2>&1; then IOS+=("$target"); else SKIPPED+=("$target"); echo "skip $target: needs Xcode" >&2; fi
   else
@@ -179,7 +183,15 @@ for target in "${requested[@]}"; do
     required="$(grep -c 'AOTCHECK required .* ok ' "$log" || true)"
     required_total="$(grep -c 'AOTCHECK required ' "$log" || true)"
     aotcheck="$required/$required_total"
-    profiler="$(sed -n 's/.*AOTCHECK profiler=\([a-z]*\) development=\([a-z]*\).*/\1 dev=\2/p' "$log" | head -n 1)"
+    profiler="$(sed -n 's/.*AOTCHECK profiler=\([a-z]*\) debug=.*/\1/p' "$log" | head -n 1)"
+    # The simulator uses a debug engine even for a release build. Check the build report on every target.
+    options="$(cut -f5 <<< "$row")"
+    development=off
+    if [[ -z "$options" || "$options" == *Development* ]] ||
+       { [ "$target" != "ios-sim" ] && ! grep -q 'AOTCHECK profiler=.* debug=False ' "$log"; }; then
+      development=on
+    fi
+    profiler="$profiler dev=$development"
     reference="$(sed -n 's/.*AOTCHECK reference \([A-Za-z]*\) MISSING.*/\1/p' "$log" | sort -u | paste -sd, -)"
   else
     required=0; required_total=1; aotcheck="no-run"; profiler="-"; reference="-"

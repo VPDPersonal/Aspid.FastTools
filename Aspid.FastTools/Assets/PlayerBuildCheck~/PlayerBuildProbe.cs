@@ -32,13 +32,6 @@ namespace Aspid.FastTools.PlayerBuildCheck
             "off";
 #endif
 
-        private static string Development =>
-#if DEVELOPMENT_BUILD
-            "on";
-#else
-            "off";
-#endif
-
         private void Start()
         {
             Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
@@ -56,7 +49,7 @@ namespace Aspid.FastTools.PlayerBuildCheck
             using (this.Marker().WithName("Instantiate"))
                 ReportInstance();
 
-            Debug.Log($"AOTCHECK profiler={Profiler} development={Development} debug={Debug.isDebugBuild} " +
+            Debug.Log($"AOTCHECK profiler={Profiler} debug={Debug.isDebugBuild} " +
                 $"backend={Backend} platform={Application.platform} unity={Application.unityVersion}");
             Debug.Log("AOTCHECK DONE");
             Application.Quit();

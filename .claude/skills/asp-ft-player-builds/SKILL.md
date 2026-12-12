@@ -30,7 +30,7 @@ scripts/player-builds.sh <scratch>/player-builds [unity-version]
 - Run it in the background: all four targets take about 3–4 minutes.
 - `--targets mac-mono,ios-sim` limits the run to the listed targets.
 - It needs an Apple Silicon Mac (the players are arm64), the Unity Editor of the version, its modules `mac-il2cpp`
-  and `ios`, and Xcode for `ios-sim`. A missing module skips its target and prints the Unity Hub command that installs
+  and `ios`, and Xcode for `ios-sim`. A missing module skips its target and prints the Unity CLI command that installs
   it. Ask the user before you run an install: it downloads gigabytes.
 - The simulator runs without its window. The script shuts it down after the run when it booted it.
 
@@ -47,7 +47,8 @@ mac-mono             Succeeded  0/0       5/5        off dev=off none
   `Transform`, `List<int>`, and `LinePattern` of the Types sample (`samplePattern`, and `samplePatternInstance` for
   its instance): each must resolve on every target. The sample patterns carry `[Preserve]`, so a `MISSING` there means
   that the sample lost it. `no-run`: the player did not print `AOTCHECK DONE`.
-- `PROFILER`: `ENABLE_PROFILER` and `DEVELOPMENT_BUILD` in the player. Both must be `off`.
+- `PROFILER`: the player must report `ENABLE_PROFILER` off. The build report must omit `BuildOptions.Development`,
+  and the macOS player must report `Debug.isDebugBuild` false.
 - `REFERENCE MISSING`: reference fields that did not resolve. They are informational and do not fail the run:
   - `plain`, a class referenced only by its stored name: the linker removes it from Managed Stripping Level Medium up.
     The XML docs of `SerializableTypeBase` say so. `plain` that turns `MISSING` on `mac-mono` or
@@ -57,7 +58,7 @@ mac-mono             Succeeded  0/0       5/5        off dev=off none
 
 The exit code is 1 when a target is skipped or fails. The logs are in `Logs/`: `unity-*.log` for the builds,
 `run-*.log` for the players, `xcodebuild-ios-sim.log`. The iOS Simulator player is always a development engine build,
-so its log says "Build type 'Development'" and `debug=True`: the `PROFILER` column still checks the defines.
+  so its log says "Build type 'Development'" and `debug=True`. Its release check uses the build report.
 
 ## Report
 
