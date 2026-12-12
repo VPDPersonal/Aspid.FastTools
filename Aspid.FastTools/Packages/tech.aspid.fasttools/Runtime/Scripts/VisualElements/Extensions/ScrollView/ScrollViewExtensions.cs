@@ -184,7 +184,6 @@ namespace Aspid.FastTools.UIElements
             where T : ScrollView
         {
             element.touchScrollDirection = value;
-
             return element;
         }
 #endif

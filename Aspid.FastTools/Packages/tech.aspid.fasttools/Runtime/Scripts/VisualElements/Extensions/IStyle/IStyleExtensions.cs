@@ -182,7 +182,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.rowGap = value;
-
             return style;
         }
 
@@ -202,7 +201,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.columnGap = value;
-
             return style;
         }
 #endif
@@ -1017,7 +1015,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.backdropFilter = value;
-
             return style;
         }
 #endif
@@ -1041,7 +1038,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.boxShadow = value;
-
             return style;
         }
 #endif
@@ -2047,7 +2043,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.zIndex = value;
-
             return style;
         }
 #endif
@@ -2664,7 +2659,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.animationNames = value;
-
             return style;
         }
 
@@ -2684,7 +2678,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.animationDuration = value;
-
             return style;
         }
 
@@ -2704,7 +2697,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.animationDelay = value;
-
             return style;
         }
 
@@ -2724,7 +2716,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.animationDirection = value;
-
             return style;
         }
 
@@ -2744,7 +2735,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.animationIterationCount = value;
-
             return style;
         }
 
@@ -2764,7 +2754,6 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.animationPlayStates = value;
-
             return style;
         }
 #endif

@@ -139,7 +139,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetGap(value);
-
             return element;
         }
 
@@ -161,7 +160,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetGap(row: row, column: column);
-
             return element;
         }
 
@@ -181,7 +179,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetRowGap(value);
-
             return element;
         }
 
@@ -201,7 +198,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetColumnGap(value);
-
             return element;
         }
 #endif
@@ -1018,7 +1014,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetBackdropFilter(value);
-
             return element;
         }
 #endif
@@ -1042,7 +1037,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetBoxShadow(value);
-
             return element;
         }
 #endif
@@ -2017,7 +2011,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetZIndex(value);
-
             return element;
         }
 #endif
@@ -2613,7 +2606,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetAnimationNames(value);
-
             return element;
         }
 
@@ -2633,7 +2625,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetAnimationDuration(value);
-
             return element;
         }
 
@@ -2653,7 +2644,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetAnimationDelay(value);
-
             return element;
         }
 
@@ -2673,7 +2663,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetAnimationDirection(value);
-
             return element;
         }
 
@@ -2693,7 +2682,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetAnimationIterationCount(value);
-
             return element;
         }
 
@@ -2713,7 +2701,6 @@ namespace Aspid.FastTools.UIElements
             where T : VisualElement
         {
             element.style.SetAnimationPlayStates(value);
-
             return element;
         }
 #endif

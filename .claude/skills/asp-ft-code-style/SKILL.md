@@ -49,7 +49,7 @@ Within a group, order declarations by ascending line length.
 - Ternary `?` and `:` branches each go on their own line.
 - An object initializer passed as an argument spans multiple lines.
 - Blank lines separate declarations from the code that uses them, a statement from the `if` that checks its result,
-  and the final `return` from the code before it.
+  and the final `return` from the code before it. Skip these blank lines in two-line method bodies.
 
 ## Naming
 
