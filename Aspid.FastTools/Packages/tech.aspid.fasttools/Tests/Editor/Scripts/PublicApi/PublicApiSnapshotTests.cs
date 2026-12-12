@@ -24,11 +24,11 @@ namespace Aspid.FastTools.Tests.Editors.PublicApi
             "Removed or changed (breaks user code: keep the old member as [Obsolete], or record the break in " +
             "CHANGELOG.md and Website/i18n/ru/CHANGELOG.md and mark the PR title with '!'):";
 
-        // UNITY_6000_6_OR_NEWER is the newest version guard around public API, so an older Editor compiles a part of
+        // UNITY_6000_7_OR_NEWER is the newest version guard around public API, so an older Editor compiles a part of
         // the baseline: there the test only checks that nothing outside the baseline appears.
         // Move this guard and WholeApiVersion together with the first public member under a newer one.
-        private const string WholeApiVersion = "6000.6";
-#if UNITY_6000_6_OR_NEWER
+        private const string WholeApiVersion = "6000.7";
+#if UNITY_6000_7_OR_NEWER
         private static readonly bool _hasWholeApi = true;
 #else
         private static readonly bool _hasWholeApi = false;

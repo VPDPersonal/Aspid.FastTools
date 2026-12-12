@@ -352,8 +352,9 @@ namespace Aspid.FastTools.Tests.Editors.VisualElements
                     checkedSetters++;
 
                     var written = GetSetPropertyNames(style);
-                    if (!written.SequenceEqual(new[] { name }))
-                        failures.Add($"{setter.Name} must write only {name}, it wrote [{string.Join(", ", written)}]");
+                    var expected = ExpectedPropertyNames(name);
+                    if (!new HashSet<string>(written).SetEquals(expected))
+                        failures.Add($"{setter.Name} must write [{string.Join(", ", expected)}], it wrote [{string.Join(", ", written)}]");
                     else if (GetValue(property.GetValue(style)) != GetValue(argument))
                         failures.Add($"{setter.Name} must write the given value to {name}, it wrote {GetValue(property.GetValue(style))}");
                 }
@@ -366,6 +367,17 @@ namespace Aspid.FastTools.Tests.Editors.VisualElements
             Assert.Greater(checkedSetters, 50, "The reflection lookup must find the single-value setters.");
             Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
         }
+
+        private static string[] ExpectedPropertyNames(string name) =>
+            name switch
+            {
+#if UNITY_6000_7_OR_NEWER
+                // The Unity 6.6 getters read the first entry of the 6.7 lists.
+                "animationNames" => new[] { name, "unityAnimationClip" },
+                "animationPlayStates" => new[] { name, "animationPlayState" },
+#endif
+                _ => new[] { name }
+            };
         #endregion
 
         #region VisualElement wrappers

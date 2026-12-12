@@ -72,6 +72,31 @@ All of these methods have a variant with the suffix <code lang="csharp">If</code
 
 Other style methods follow the same pattern. See the [API reference](https://vpdpersonal.github.io/Aspid.FastTools/api/Aspid.FastTools.UIElements.VisualElementExtensions) for the full list.
 
+### Layout and effects in Unity 6.7
+
+Use <code lang="function">SetGap</code> to set the space between children of a flex container. Pass one value for both axes or name each axis as in the example. Use <code lang="function">SetRowGap</code> or <code lang="function">SetColumnGap</code> to change one axis.
+
+```csharp
+#if UNITY_6000_7_OR_NEWER
+var toolbar = new VisualElement()
+    .SetFlexDirection(FlexDirection.Row)
+    .SetFlexWrap(Wrap.Wrap)
+    .SetGap(row: 8, column: 12);
+#endif
+```
+
+Use <code lang="function">SetZIndex</code> to change the stacking order of overlapping elements. Higher values stack above lower ones within the same stacking context. <code lang="csharp">StyleKeyword.Auto</code> leaves the element in the ordinary stacking order. Use <code lang="function">SetBoxShadow</code> to draw a shadow that follows the element's box. Use <code lang="csharp">StyleKeyword.Null</code> to clear an inline value and let USS supply it.
+
+Use <code lang="function">SetAnimationNames</code> to assign a list of <code lang="class-name">UIAnimationClip</code> values. Use <code lang="function">SetAnimationDuration</code>, <code lang="function">SetAnimationDelay</code>, <code lang="function">SetAnimationDirection</code>, <code lang="function">SetAnimationIterationCount</code> and <code lang="function">SetAnimationPlayStates</code> to configure the clips. Each setter assigns the entire corresponding list. Keep the order consistent across lists when configuring several clips.
+
+These style setters work on both the element and its <code lang="csharp">style</code>. The existing <code lang="csharp">SetDisplay(DisplayStyle.Grid)</code> also accepts the experimental grid layout value in Unity 6.7.
+
+### Backdrop filters and touch scrolling in Unity 6.6
+
+Use <code lang="function">SetBackdropFilter</code> from Unity 6.6 to apply a <code lang="csharp">StyleList&lt;FilterFunction&gt;</code> to the area behind an element on a Screen Space panel. Use <code lang="function">SetFilter</code> to apply effects to the element itself.
+
+<code lang="function">SetTouchScrollDirection</code> on <code lang="class-name">ScrollView</code> is available starting with Unity 6000.6.7f1. If your code supports earlier patches of Unity 6.6, declare a `versionDefines` entry for Unity with expression `6000.6.7f1` in your assembly definition and guard the call with that define. Unity's `UNITY_6000_6_OR_NEWER` also includes patches that lack this API.
+
 ### Colors from strings and assets from Resources
 
 | Before — Unity API | After — FastTools |
@@ -82,6 +107,8 @@ Other style methods follow the same pattern. See the [API reference](https://vpd
 <code lang="function">SetImage</code>, <code lang="function">SetSprite</code>, <code lang="function">SetVectorImage</code> and the style sheet methods also have a <code lang="csharp">…FromResources</code> variant.
 
 <code lang="function">SetBackgroundImage</code> also takes a <code lang="class-name">Sprite</code> or a <code lang="class-name">VectorImage</code>: <code lang="csharp">icon.SetBackgroundImage(sprite)</code>. To clear the background, pass <code lang="csharp">StyleKeyword.None</code>; a bare <code lang="csharp">null</code> does not compile.
+
+In Unity 6.7, pass a gradient as <code lang="csharp">element.SetBackgroundImage(Background.FromGradient(gradient))</code>. Unity's <code lang="class-name">BackgroundGradient</code> describes the gradient and its color stops.
 
 ### Bold and italic
 
@@ -103,6 +130,12 @@ Adding or removing one style preserves the other.
 | Before — Unity API | After — FastTools |
 |---|---|
 | <pre lang="csharp"><code>if (evt.customStyle.TryGetValue(&#10;        ThemeProperty, out var raw)&#10;    &amp;&amp; Enum.TryParse(raw,&#10;        ignoreCase: true,&#10;        out PreviewTheme theme))&#10;    ApplyTheme(theme);</code></pre> | <pre lang="csharp"><code>if (evt.customStyle.TryGetByEnum(&#10;        ThemeProperty,&#10;        out PreviewTheme theme))&#10;    ApplyTheme(theme);</code></pre> |
+
+Unity 6.7 adds native <code lang="function">TryGetValue</code> overloads for <code lang="class-name">Length</code> and <code lang="csharp">StyleEnum&lt;T&gt;</code> custom properties. Use those for typed properties. Use <code lang="function">TryGetByEnum</code> to parse an existing <code lang="csharp">CustomStyleProperty&lt;string&gt;</code>.
+
+## Element capture
+
+To capture an element attached to a panel in Unity 6.7, use Unity's <code lang="function">CaptureToRenderTexture</code> or the editor's <code lang="function">CaptureToPNG</code>. Release the returned render texture when you no longer need it.
 
 ## USS classes and style sheets
 

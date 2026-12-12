@@ -169,6 +169,26 @@ namespace Aspid.FastTools.UIElements
             return element;
         }
 
+#if UNITY_6000_6_7F1_OR_NEWER
+        /// <summary>
+        /// Sets <see cref="ScrollView.touchScrollDirection"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.6.7f1 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="element">The element to modify.</param>
+        /// <param name="value">How the content moves relative to a touch or tracked pointer.</param>
+        /// <returns>The element, for chaining.</returns>
+        public static T SetTouchScrollDirection<T>(this T element, ScrollView.TouchScrollDirection value)
+            where T : ScrollView
+        {
+            element.touchScrollDirection = value;
+
+            return element;
+        }
+#endif
+
         /// <summary>
         /// Sets <see cref="ScrollView.nestedInteractionKind"/>.
         /// </summary>
