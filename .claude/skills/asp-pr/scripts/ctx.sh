@@ -1,11 +1,12 @@
 #!/bin/sh
-# Collects everything asp-pr needs in one pass. Never exits non-zero
-# (a failing injection command would abort the skill).
+# Collect context in the explicit worktree even when invoked from an installed skill.
 dir=$(cd "$(dirname "$0")" && pwd)
-# An optional argument is the root of another repo. Only a manual run passes it, so a bad path may exit 1.
-[ -n "$1" ] && { cd "$1" || exit 1; }
-# The template and the repo rules are read from the root, also when the agent works in a subfolder.
-top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top"
+if [ -n "${1:-}" ] && ! cd "$1"; then exit 1; fi
+if ! top=$(git rev-parse --show-toplevel 2>/dev/null); then
+  printf '%s\n' 'CTX unavailable: target is not a Git worktree' >&2
+  exit 1
+fi
+cd "$top" || exit 1
 cur=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '?')
 echo "CUR $cur"
 case "$cur" in
@@ -20,21 +21,25 @@ esac
 [ -n "$(git status --porcelain 2>/dev/null | head -n 1)" ] && echo "DIRTY"
 # gh needs -R when it runs outside the repo, e.g. from the folder of the attachments.
 echo "REPO $(git remote get-url origin 2>/dev/null | sed -E 's#\.git$##; s#^.*[:/]([^/]+/[^/]+)$#\1#')"
-# The network call runs while the base is detected locally.
-tmp=$(mktemp)
-# Without an argument gh also finds the branch's merged or closed PR. Only an open one is updated.
-# A merged one is reported: after a squash merge its commits are still on this branch.
-gh pr view --json number,state,title,isDraft,labels,baseRefName,body \
+# Distinguish an unavailable lookup from a branch with no PR.
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+LC_ALL=C gh pr view --json number,state,title,isDraft,labels,baseRefName,body \
   -q 'if .state == "OPEN" then "\(.number) draft=\(.isDraft) base=\(.baseRefName) labels=[\(.labels|map(.name)|join(","))] \(.title)\n--- body\n\(.body)"
-      elif .state == "MERGED" then "merged \(.number)" else empty end' \
-  >"$tmp" 2>/dev/null &
+      elif .state == "MERGED" then "merged \(.number)" elif .state == "CLOSED" then "closed \(.number)" else empty end' \
+  >"$tmp/out" 2>"$tmp/error" &
+pr_pid=$!
 base_out=$(sh "$dir/detect-base.sh" 2>/dev/null || echo NONE)
-# On main or master, the new branch starts from it, so it is the base.
 case "$cur" in main | master) base_out="BASE $cur" ;; esac
-wait
-pr=$(cat "$tmp"); rm -f "$tmp"
-# printf, not echo: the echo of sh turns \n and \t of the body into control characters and stops at \c.
-printf 'PR %s\n' "${pr:-none}"
+if wait "$pr_pid"; then
+  pr=$(cat "$tmp/out")
+  [ -n "$pr" ] || pr=unknown
+elif [ "$cur" != HEAD ] && grep -Fxq "no pull requests found for branch \"$cur\"" "$tmp/error"; then
+  pr=none
+else
+  pr=unknown
+fi
+printf 'PR %s\n' "$pr"
 # An open PR already has its base; detection matters only for a new one.
 pr_base=$(printf '%s\n' "$pr" | sed -n '1s/.* base=\([^ ]*\) .*/\1/p')
 [ -n "$pr_base" ] && base_out="BASE $pr_base"

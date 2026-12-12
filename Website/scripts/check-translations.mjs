@@ -1,6 +1,6 @@
 /**
  * Check that every English page has a Russian twin and that the twin keeps the structure of its source: the same
- * heading levels, code blocks, images and link targets. Only the prose may differ, so a change made to one language and
+ * heading levels, code examples, images and link targets. Only the prose may differ, so a change made to one language and
  * not the other fails here. Prose inside code may be translated too: `//` comments, text blocks (prompts) and same-page
  * anchors count only. The two changelogs must also list the same releases with the same number of entries.
  */
@@ -46,6 +46,37 @@ export function needsTranslation(file) {
   return file === 'CHANGELOG.md' || (file.startsWith(`${packageDir}/Samples~/`) && /(?:^|\/)README\.md$/.test(file));
 }
 
+const PRE_OPEN = /<pre(?=\s|>)[^>]*>/iy;
+const INLINE_CODE_OPEN = /<code(?=\s|>)[^>]*\blang=(["'])([^"']+)\1[^>]*>/iy;
+const PRE_CLOSE = /<\/pre>/ig;
+const INLINE_CODE_CLOSE = /<\/code>/ig;
+const ENTITIES = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'"};
+
+function decodeCode(html) {
+  return html.replace(/&(?:#(x[0-9a-f]+|\d+)|([a-z]+));/gi, (entity, numeric, named) => {
+    if (named) return ENTITIES[named] ?? entity;
+    const point = numeric.toLowerCase().startsWith('x') ? parseInt(numeric.slice(1), 16) : Number(numeric);
+    return point <= 0x10ffff ? String.fromCodePoint(point) : entity;
+  });
+}
+
+function readHtmlCode(markdown, offset, isBlock) {
+  const open = isBlock ? PRE_OPEN : INLINE_CODE_OPEN;
+  const close = isBlock ? PRE_CLOSE : INLINE_CODE_CLOSE;
+  open.lastIndex = offset;
+  const start = open.exec(markdown);
+  if (!start) return undefined;
+  close.lastIndex = open.lastIndex;
+  const end = close.exec(markdown);
+  if (!end) return undefined;
+  const body = markdown.slice(start.index + start[0].length, end.index);
+  return {
+    end: close.lastIndex,
+    value: decodeCode(isBlock ? body.replace(/^\s*<code\b[^>]*>([\s\S]*?)<\/code>\s*$/i, '$1') : body),
+    lang: isBlock ? start[0].match(/\blang=(["'])([^"']+)\1/i)?.[2] ?? 'csharp' : start[2],
+  };
+}
+
 /** The parts of a page that must match across languages; links and images are resolved to English repository paths. */
 export function outline(markdown, file) {
   const dir = path.posix.dirname(file);
@@ -53,14 +84,28 @@ export function outline(markdown, file) {
     ? url
     : englishPath(path.posix.normalize(path.posix.join(dir, url.replace(/[?#].*$/, ''))));
   const code = (value, lang = '') => /^(?:text|md|markdown)?$/.test(lang) ? '' : value.replace(/(^|\s)\/\/.*$/gm, '$1').trimEnd();
-  const parts = {headings: [], code: [], images: [], links: []};
+  const parts = {headings: [], code: [], inlineCode: [], images: [], links: []};
+  let lastHtmlCodeEnd = 0;
   (function visit(node) {
     if (node.type === 'heading') parts.headings.push(node.depth);
     if (node.type === 'code') parts.code.push(code(node.value, node.lang ?? ''));
     if (node.type === 'image') parts.images.push(resolve(node.url));
     if (node.type === 'link' || node.type === 'definition') parts.links.push(resolve(node.url));
     if (node.type === 'html') {
-      for (const [, body] of node.value.matchAll(/<pre>([\s\S]*?)<\/pre>/g)) parts.code.push(code(body, 'csharp'));
+      const offset = node.position.start.offset;
+      if (offset >= lastHtmlCodeEnd) {
+        for (const match of node.value.matchAll(/<pre(?=\s|>)|<code(?=\s)/gi)) {
+          const start = offset + match.index;
+          if (start < lastHtmlCodeEnd) continue;
+          const isBlock = /^<pre$/i.test(match[0]);
+          const snippet = readHtmlCode(markdown, start, isBlock);
+          if (!snippet) continue;
+          lastHtmlCodeEnd = snippet.end;
+          const value = code(snippet.value, snippet.lang);
+          if (isBlock) parts.code.push(value);
+          else if (snippet.lang.toLowerCase() === 'csharp') parts.inlineCode.push(value);
+        }
+      }
       for (const [, url] of node.value.matchAll(/\bsrc(?:set)?=(['"])(.*?)\1/g).map(m => [m[1], m[2]])) parts.images.push(resolve(url));
     }
     node.children?.forEach(visit);
@@ -68,13 +113,15 @@ export function outline(markdown, file) {
   // Site URLs carry the locale (/ru/docs); a link may point to the matching page in either language.
   parts.links = parts.links.map(url => url.startsWith('#') ? '#'
     : url.replace(/(vpdpersonal\.github\.io\/Aspid\.FastTools)\/ru\//, '$1/'));
+  // Translations can move an inline example within a sentence. Compare the examples as a multiset.
+  parts.inlineCode.sort();
   return parts;
 }
 
 /** Human-readable differences between an English page and its translation; empty when they match. */
 export function compare(english, russian) {
   const problems = [];
-  const describe = {headings: 'heading levels', code: 'code blocks', images: 'images', links: 'link targets'};
+  const describe = {headings: 'heading levels', code: 'code blocks', inlineCode: 'inline code examples', images: 'images', links: 'link targets'};
   for (const key of Object.keys(describe)) {
     const a = english[key], b = russian[key];
     if (a.length !== b.length) {

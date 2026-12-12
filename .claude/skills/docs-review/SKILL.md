@@ -1,6 +1,6 @@
 ---
 name: docs-review
-description: Review one Aspid.FastTools documentation page (English file and its ru twin) against the docs-site rules and the source, and report the findings in chat in a fixed, readable format. - «посмотрим страницу X», «ревью страницы», «проверь страницу на правила», a localhost …/docs/<page> link with a request to look at it.
+description: Review an Aspid.FastTools documentation page against the project rules and source code, including the English and Russian versions. Use when asked to review the Introduction, a feature page or a tutorial, or inspect its preview.
 ---
 
 # Docs page review
@@ -10,39 +10,41 @@ A review checks one page and proposes changes. The first pass never edits anythi
 ## Scope
 
 - Review feature pages (`Website/docs/NN-*.md`) and sample pages (`Website/tutorials/<Sample>/README.md`).
-- Never review the Introduction (`Website/docs/README.md`). It is the reference for all other pages.
+- For the Introduction (`Website/docs/README.md`, route `/docs`), check both locales, the generated root README,
+  the introduction-specific transforms and the current installation steps. Use the [Introduction cards](../docs-site/references/intro-cards.md)
+  and [GitHub README](../docs-site/references/github-readme.md) references.
 
 ## Steps
 
-1. Load the `docs-site` skill. Its rules are the checklist.
-2. Read the English page and its Russian twin in `Website/i18n/ru/`.
-3. Run `Website/scripts/serve-all.sh`. Open the Russian page of this checkout in the built-in browser.
-4. Look at every section on screen.
-5. Extract frames from each GIF. Look for empty UI, encoder residue and cursor jumps.
-6. Check the page against the source. If the `docs-verifier` agent exists, start it in the background and give it the page pair,
-   the source folders and the claims to check. If not, follow "Check without the agent".
-7. Compare the page with the Introduction and ProfilerMarkers: lead, quick start, density and visuals.
-8. Send the review in the format below. Do not edit yet.
+1. Read the [docs-site](../docs-site/SKILL.md) references for the page type.
+2. Read the English page and its Russian twin in `Website/i18n/ru/`. Check meaning and structure in both.
+3. Check claims against the source. Use the `docs-verifier` agent if available and permitted in the current client.
+   Give it the page pair, the source folders and the claims to check. Otherwise follow the source check below.
+4. If the request includes rendered review or the finding depends on layout, use an available preview for this
+   checkout and check the affected sections in both languages. Build and serve locally only if needed.
+   Follow [local preview instructions](../docs-site/references/local-checks.md#local-preview) and the user's
+   focus preference. If a preview is unavailable, report the check you could not make and continue with the source.
+5. When reviewing GIF quality, extract representative frames and inspect empty UI, encoder residue and cursor jumps.
+6. For feature pages and tutorials, compare the lead and quick start with the Introduction and ProfilerMarkers.
+7. Send the review in the format below. Do not edit yet.
 
 ## After the review
 
-When the user answers, apply what they accepted to both languages, then rebuild and check the page. The user then
-goes section by section: a stated decision is a "yes", so edit at once and rebuild. If a remark is ambiguous, state
-your reading in one line and apply it; ask only on «что думаешь». When a remark could apply to other pages and no
-rule covers it yet, propose a rule in one line and add it to `docs-site` only after the user's yes. A remark about
-one page only stays a page edit.
+Apply clearly accepted changes to both languages and verify them through the relevant checks. Discuss ambiguous
+remarks before editing the affected text. If a remark should guide other pages and a rule does not already cover it,
+propose a project rule and add it to the relevant `docs-site` reference after the user accepts it.
 
-## Check without the agent
-
-The `docs-verifier` agent is not in this repository. Without it, do the check yourself. The check changes no files.
+## Source check
 
 1. List the claims on the page: type, member and attribute names, signatures, namespaces, `using` lines, sample paths,
    menu paths, default values, versions and install URLs.
-2. Find the names in one call: `grep -rnE 'Name1|Name2'` over `Aspid.FastTools/Packages/tech.aspid.fasttools`.
-3. Read the declarations, not the usages. A code sample must compile: check every call and every argument.
+2. Find the names with `rg -n 'Name1|Name2' Aspid.FastTools/Packages/tech.aspid.fasttools`.
+3. Read the declarations and relevant implementations. Check each call and argument. Where compilation matters
+   and a suitable environment is available, compile a minimal example or run the matching test. Distinguish a
+   source check from a compilation result.
 4. For a feature list, grep the public types and compare them with the list on the page.
 5. Compare the English and Russian pages section by section.
-6. Note each mismatch as `<page>:<line> — <claim> → <what the code says> (<file>:<line>)`. Use the notes in the review (step 8).
+6. Note each mismatch as `<page>:<line> — <claim> → <what the code says> (<file>:<line>)`. Use the notes in the review.
 
 ## Review format
 
@@ -58,8 +60,8 @@ Write the review in Russian.
    - code in backticks: `Allow = TypeAllow.None`, never `<code lang="csharp">…</code>`;
    - no HTML entities (`&#123;`, `&lt;`) and no `<pre>` cells;
    - Inspector and menu labels in bold: **Fix all**;
-   - a link as its underlined text, `<u>Project References</u>`, without the file path or the anchor.
-8. Never show the English wording. Translate it yourself when you apply the change.
+   - use a source link for evidence when a reader needs the file, line or anchor.
+8. Quote the exact English wording when it helps explain a mismatch between translations.
 9. For a picture, give the file, its size and the problem. A re-shoot or a cut needs the user's yes.
 10. Under **Оставляю как есть**, list the checked parts that stay, in one or two lines.
 11. End with one line that tells the user what to answer.

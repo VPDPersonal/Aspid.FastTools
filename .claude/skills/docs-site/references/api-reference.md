@@ -26,17 +26,20 @@ checkout before `npm run api`. Run these from the worktree root (macOS):
 The cloned `Library/ScriptAssemblies` holds DLLs built from the main checkout. A PR that changes an asmdef outside
 the documented assemblies needs a Unity compile of the worktree first.
 
-`npm run api` deletes `Website/api/` and runs three steps (`Website/scripts/docfx-*.mjs`,
-`Website/docfx/docfx.json`) — if DocFX fails midway, the directory stays empty and the site build breaks, so
-regenerate or `git checkout Website/api` before building:
+`npm run api` runs the following steps in a temporary directory via `Website/scripts/generate-api.mjs`. It
+replaces `Website/api/` only after all three steps succeed and produce Markdown with a sidebar. A failed generation
+leaves the existing reference in place. If a successful refresh changes a tree with local edits, the command
+prints the path of the recoverable previous copy. Re-running with identical output leaves the tree in place.
+Review the generated diff before staging it. Investigate drift outside the changed public API and XML docs before
+including it in the PR.
 
 1. `docfx-projects.mjs` writes SDK-style projects for `Aspid.FastTools`, `Aspid.FastTools.Editor` and the Math
-   satellite `Aspid.FastTools.VisualElements.Math` under `Website/docfx/projects/` (gitignored, absolute paths).
+   satellite `Aspid.FastTools.VisualElements.Math` in the per-run directory (gitignored, absolute paths).
    Sources come from each asmdef folder (so a stale
    csproj `<Compile>` list does not matter); references, defines and the source generators come from the
    Unity-generated `.csproj`, and other Unity assemblies are referenced from
    `Library/ScriptAssemblies` — open the project in Unity once so both exist and are fresh.
-2. `docfx metadata` writes one Markdown page per type into `Website/api/`. A `warning: InvalidCref` here is a
+2. `docfx metadata` writes one Markdown page per type into the staged output. A `warning: InvalidCref` here is a
    real bug in an XML comment — fix the `cref`, do not ignore it.
 3. `docfx-postprocess.mjs` makes it MDX-safe: `<xref>` → links (own pages, learn.microsoft.com, Unity Scripting
    Reference), `<pre><code>` → fenced code, heading anchors as `{#id}`, escaped `<T`/`{}`, no "Inherited Members",

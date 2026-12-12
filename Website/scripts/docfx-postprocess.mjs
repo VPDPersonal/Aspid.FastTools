@@ -1,5 +1,5 @@
 /**
- * Adapts the Markdown that `docfx metadata` writes into `Website/api/` for Docusaurus:
+ * Adapts Markdown written by `docfx metadata` for Docusaurus:
  *
  * - `<xref href="uid">` tags become Markdown links (to our own pages, learn.microsoft.com or the Unity
  *   Scripting Reference of the Unity project's Editor version), since MDX does not know the element;
@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {stagedDirectory} from './docfx-staging.mjs';
 import { unityScriptReferenceUrl } from './unity-script-reference.mjs';
 import {
   collectReceiverBases, disambiguateLabels, dropForeignExtensions, dropObjectExtensions, dropSection, escapeMdx,
@@ -25,14 +26,16 @@ import {
 } from './docfx-markdown.mjs';
 
 const siteDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const apiDir = path.join(siteDir, 'api');
+const apiDir = stagedDirectory(siteDir, process.argv[2], 'output');
+if (!fs.lstatSync(apiDir).isDirectory()) throw new Error('DocFX output must be a directory.');
 
 /** `6000.6` from the Unity project's `6000.6.5f1`: the Editor whose assemblies the Unity API links point into. */
 const unityVersion = fs
   .readFileSync(path.resolve(siteDir, '../Aspid.FastTools/ProjectSettings/ProjectVersion.txt'), 'utf8')
   .match(/^m_EditorVersion: (\d+\.\d+)/m)?.[1];
 
-const files = new Set(fs.readdirSync(apiDir).filter((f) => f.endsWith('.md')));
+const files = new Set(fs.readdirSync(apiDir, {withFileTypes: true})
+  .filter(file => file.isFile() && file.name.endsWith('.md')).map(file => file.name));
 
 /** Anchors DocFX emitted per file (`<a id="…">`), so member links only carry anchors that exist. */
 const anchors = new Map(

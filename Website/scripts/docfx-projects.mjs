@@ -3,7 +3,7 @@
  *
  * MSBuild from the .NET SDK does not evaluate Unity's `ToolsVersion="4.0"` projects properly (defines and
  * nullable settings are lost), so the API reference cannot be built from them directly. This script writes
- * `Website/docfx/projects/<Assembly>.csproj` with the assembly's sources, the assembly references and compiler
+ * a generated project for each documented assembly, with its sources, assembly references and compiler
  * settings of the Unity project. Unity project references become references to the compiled assemblies in
  * `Library/ScriptAssemblies`, except the ones we document, which stay project references.
  *
@@ -17,11 +17,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {stagedDirectory} from './docfx-staging.mjs';
 
 const siteDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const unityDir = path.resolve(siteDir, '../Aspid.FastTools');
 const packageDir = path.join(unityDir, 'Packages/tech.aspid.fasttools');
-const outDir = path.join(siteDir, 'docfx', 'projects');
+const outDir = stagedDirectory(siteDir, process.argv[2], 'projects');
 
 /** Assemblies that get an API reference page tree, with the folder their asmdef lives in. */
 const ASSEMBLIES = {
@@ -55,8 +56,7 @@ function sources(dir, isRoot = true) {
   return files;
 }
 
-fs.rmSync(outDir, { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(outDir);
 
 for (const [assembly, folder] of Object.entries(ASSEMBLIES)) {
   const csproj = path.join(unityDir, `${assembly}.csproj`);

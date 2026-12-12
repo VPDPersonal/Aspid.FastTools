@@ -11,13 +11,13 @@ says.
 
 ## Code
 
-- No Unity API newer than **6000.0.53f1** without an `#if UNITY_6000_x_OR_NEWER` guard.
+- Guard APIs above the [minimum Unity version](../Aspid.FastTools/AGENTS.md#never), including patch-specific APIs.
 - The YAML engine (`Editor/Scripts/SerializeReferences/Yaml`), `GenericTypeResolver`, `GenericArgumentFilter` and
   `TypeUtility` stay on C# 9 with no new Unity API: test projects compile them outside Unity.
 - Style: `.editorconfig` and [code style](../.claude/skills/asp-ft-code-style/SKILL.md); other rules:
   [AGENTS.md](../AGENTS.md).
-- Generator or analyzer change: run `dotnet test`, then `dotnet build -c Release` in its solution folder and commit
-  the rebuilt DLL with the source. CI fails if they differ.
+- Run `dotnet build -c Release` before `dotnet test` in each affected Roslyn solution and commit the rebuilt DLLs.
+  [Shared source changes](../Aspid.FastTools.Generators/AGENTS.md#rules) can affect both solutions.
 
 ## Tests
 

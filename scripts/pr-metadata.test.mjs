@@ -26,3 +26,9 @@ test('an unparseable title leaves title labels alone; removing a bang clears the
   assert.deepEqual(labelChanges('undecided', [], current), { add: [], remove: ['area: ci'] });
   assert.deepEqual(labelChanges('fix: decided', ['scripts/pr-metadata.mjs'], current), { add: [], remove: ['breaking-change'] });
 });
+
+test('branch prefixes are independent of allowed PR types and release versions', () => {
+  for (const type of ['build', 'revert'])
+    assert.match(parseTitle(`${type}(package): adjust release`).errors.join(), /Unknown type/);
+  assert.deepEqual(parseTitle('chore(release): v1.0.0-rc.9').errors, []);
+});
