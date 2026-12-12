@@ -123,6 +123,89 @@ namespace Aspid.FastTools.UIElements
         }
         #endregion
 
+        #region Gap
+#if UNITY_6000_7_OR_NEWER
+        /// <summary>
+        /// Sets <see cref="IStyle.rowGap"/> and <see cref="IStyle.columnGap"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The space between adjacent rows and between adjacent columns.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetGap<T>(
+            this T style,
+            StyleLength value)
+            where T : IStyle
+        {
+            return style.SetGap(row: value, column: value);
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.rowGap"/> and <see cref="IStyle.columnGap"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="row">The vertical space between rows.</param>
+        /// <param name="column">The horizontal space between columns.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetGap<T>(
+            this T style,
+            StyleLength row,
+            StyleLength column)
+            where T : IStyle
+        {
+            style.rowGap = row;
+            style.columnGap = column;
+
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.rowGap"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The vertical space between rows.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetRowGap<T>(
+            this T style,
+            StyleLength value)
+            where T : IStyle
+        {
+            style.rowGap = value;
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.columnGap"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The horizontal space between columns.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetColumnGap<T>(
+            this T style,
+            StyleLength value)
+            where T : IStyle
+        {
+            style.columnGap = value;
+            return style;
+        }
+#endif
+        #endregion
+
         #region Size
         /// <summary>
         /// Sets <see cref="IStyle.width"/> and <see cref="IStyle.height"/>.
@@ -912,6 +995,49 @@ namespace Aspid.FastTools.UIElements
             where T : IStyle
         {
             style.filter = value;
+            return style;
+        }
+#endif
+#if UNITY_6000_6_OR_NEWER
+        /// <summary>
+        /// Sets <see cref="IStyle.backdropFilter"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.6 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The effects to apply behind the element. Rendering requires a screen-space panel and URP.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetBackdropFilter<T>(
+            this T style,
+            StyleList<FilterFunction> value)
+            where T : IStyle
+        {
+            style.backdropFilter = value;
+            return style;
+        }
+#endif
+        #endregion
+
+        #region BoxShadow
+#if UNITY_6000_7_OR_NEWER
+        /// <summary>
+        /// Sets <see cref="IStyle.boxShadow"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The inset or outer shadow of the element's box.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetBoxShadow<T>(
+            this T style,
+            StyleBoxShadow value)
+            where T : IStyle
+        {
+            style.boxShadow = value;
             return style;
         }
 #endif
@@ -1900,6 +2026,26 @@ namespace Aspid.FastTools.UIElements
             style.display = value;
             return style;
         }
+#if UNITY_6000_7_OR_NEWER
+        /// <summary>
+        /// Sets <see cref="IStyle.zIndex"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The stacking order within the current stacking context, or <see cref="StyleKeyword.Auto"/>.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetZIndex<T>(
+            this T style,
+            StyleInt value)
+            where T : IStyle
+        {
+            style.zIndex = value;
+            return style;
+        }
+#endif
         #endregion
 
         #region Overflow
@@ -2493,6 +2639,124 @@ namespace Aspid.FastTools.UIElements
         {
             return style.SetBackgroundPosition(y: value);
         }
+        #endregion
+
+        #region Animation
+#if UNITY_6000_7_OR_NEWER
+        /// <summary>
+        /// Sets <see cref="IStyle.animationNames"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The clips to play on the element, in order of their corresponding animation settings.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetAnimationNames<T>(
+            this T style,
+            StyleList<UIAnimationClip> value)
+            where T : IStyle
+        {
+            style.animationNames = value;
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.animationDuration"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The duration of one iteration in seconds for each clip. Zero uses the clip's own length.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetAnimationDuration<T>(
+            this T style,
+            StyleList<float> value)
+            where T : IStyle
+        {
+            style.animationDuration = value;
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.animationDelay"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The start delay in seconds for each clip. A negative delay starts partway through the clip.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetAnimationDelay<T>(
+            this T style,
+            StyleList<float> value)
+            where T : IStyle
+        {
+            style.animationDelay = value;
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.animationDirection"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The playback direction for each clip.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetAnimationDirection<T>(
+            this T style,
+            StyleList<AnimationDirection> value)
+            where T : IStyle
+        {
+            style.animationDirection = value;
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.animationIterationCount"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The number of iterations for each clip.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetAnimationIterationCount<T>(
+            this T style,
+            StyleList<AnimationIterationCount> value)
+            where T : IStyle
+        {
+            style.animationIterationCount = value;
+            return style;
+        }
+
+        /// <summary>
+        /// Sets <see cref="IStyle.animationPlayStates"/>.
+        /// </summary>
+        /// <remarks>
+        /// Available in Unity 6000.7 and newer.
+        /// </remarks>
+        /// <typeparam name="T">The style type.</typeparam>
+        /// <param name="style">The style to modify.</param>
+        /// <param name="value">The running or paused state for each clip.</param>
+        /// <returns>The style, for chaining.</returns>
+        public static T SetAnimationPlayStates<T>(
+            this T style,
+            StyleList<AnimationPlayState> value)
+            where T : IStyle
+        {
+            style.animationPlayStates = value;
+            return style;
+        }
+#endif
         #endregion
 
         #region Transition

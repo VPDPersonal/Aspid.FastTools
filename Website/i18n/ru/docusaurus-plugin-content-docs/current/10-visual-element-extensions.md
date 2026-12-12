@@ -34,6 +34,8 @@ log.SetTextSelf(buffer, start, length);  // фрагмент char[]
 
 Пока элемент не подключён к панели, они задают строку: она выделяет память, а Unity не пишет предупреждение. Голый <code lang="csharp">null</code> в 6000.6 не компилируется; приведите его: <code lang="csharp">SetTextSelf((string)null)</code>.
 
+С Unity 6000.6.7f1 метод <code lang="csharp">scrollView.SetTouchScrollDirection(direction)</code> задаёт направление сенсорной прокрутки.
+
 Полный список расширений — в [справочнике API](https://vpdpersonal.github.io/Aspid.FastTools/ru/api/Aspid.FastTools.UIElements).
 
 > [!NOTE]
@@ -72,6 +74,40 @@ log.SetTextSelf(buffer, start, length);  // фрагмент char[]
 
 Остальные методы стилей работают по схожему принципу. Полный список — в [справочнике API](https://vpdpersonal.github.io/Aspid.FastTools/ru/api/Aspid.FastTools.UIElements.VisualElementExtensions).
 
+### Интервалы, порядок наложения и тени
+
+Начиная с Unity 6.7 эти методы можно вызвать у элемента или у его <code lang="csharp">style</code>.
+
+| Вызов | Задаёт |
+|---|---|
+| <code lang="csharp">SetGap(8)</code> | 8 px между рядами и между столбцами |
+| <code lang="csharp">SetGap(8, 12)</code> | 8 px между рядами, 12 px между столбцами |
+| <code lang="csharp">SetRowGap(8)</code> | Только интервал между рядами |
+| <code lang="csharp">SetColumnGap(12)</code> | Только интервал между столбцами |
+
+Чтобы поднять карточку над соседями с нулевым z-index и добавить тень, объедините вызовы в цепочку.
+
+```csharp
+card.SetZIndex(1)
+    .SetBoxShadow(shadow);
+```
+
+Чтобы снова брать z-index из USS, вызовите <code lang="csharp">card.SetZIndex(StyleKeyword.Null)</code>.
+
+### Клипы анимации
+
+Эти методы доступны с Unity 6.7. Каждый вызов заменяет один список. Передавайте настройки в порядке клипов, а длительность и задержку указывайте в секундах.
+
+```csharp
+card.SetAnimationNames(clips)
+    .SetAnimationDuration(seconds)
+    .SetAnimationDelay(delays);
+```
+
+### Фильтры фона
+
+Начиная с Unity 6.6 вызов <code lang="csharp">card.SetBackdropFilter(filters)</code> применяет фильтры к области за карточкой. Для отрисовки эффекта нужны URP и панель в режиме Screen Space. Чтобы применить фильтры к самой карточке, используйте <code lang="csharp">card.SetFilter(filters)</code>.
+
 ### Цвет из строки и ассеты из Resources
 
 | До — Unity API | После — FastTools |
@@ -82,6 +118,8 @@ log.SetTextSelf(buffer, start, length);  // фрагмент char[]
 Вариант <code lang="csharp">…FromResources</code> есть также у <code lang="function">SetImage</code>, <code lang="function">SetSprite</code>, <code lang="function">SetVectorImage</code> и у методов таблиц стилей.
 
 <code lang="function">SetBackgroundImage</code> принимает также <code lang="class-name">Sprite</code> или <code lang="class-name">VectorImage</code>: <code lang="csharp">icon.SetBackgroundImage(sprite)</code>. Чтобы убрать фон, передайте <code lang="csharp">StyleKeyword.None</code>: голый <code lang="csharp">null</code> не компилируется.
+
+С Unity 6.7 градиент можно задать вызовом <code lang="csharp">card.SetBackgroundImage(Background.FromGradient(gradient))</code>.
 
 ### Жирный и курсив
 

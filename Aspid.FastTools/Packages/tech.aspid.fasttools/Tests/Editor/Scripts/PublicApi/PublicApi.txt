@@ -497,7 +497,14 @@ Aspid.FastTools.UIElements.IStyleExtensions
     public static T SetAlignItems<T>(this T style, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Align> value) where T : UnityEngine.UIElements.IStyle
     public static T SetAlignSelf<T>(this T style, UnityEngine.UIElements.Align value) where T : UnityEngine.UIElements.IStyle
     public static T SetAlignSelf<T>(this T style, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Align> value) where T : UnityEngine.UIElements.IStyle
+    public static T SetAnimationDelay<T>(this T style, UnityEngine.UIElements.StyleList<float> value) where T : UnityEngine.UIElements.IStyle
+    public static T SetAnimationDirection<T>(this T style, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.AnimationDirection> value) where T : UnityEngine.UIElements.IStyle
+    public static T SetAnimationDuration<T>(this T style, UnityEngine.UIElements.StyleList<float> value) where T : UnityEngine.UIElements.IStyle
+    public static T SetAnimationIterationCount<T>(this T style, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.AnimationIterationCount> value) where T : UnityEngine.UIElements.IStyle
+    public static T SetAnimationNames<T>(this T style, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.UIAnimationClip> value) where T : UnityEngine.UIElements.IStyle
+    public static T SetAnimationPlayStates<T>(this T style, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.AnimationPlayState> value) where T : UnityEngine.UIElements.IStyle
     public static T SetAspectRatio<T>(this T style, UnityEngine.UIElements.StyleRatio value) where T : UnityEngine.UIElements.IStyle
+    public static T SetBackdropFilter<T>(this T style, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.FilterFunction> value) where T : UnityEngine.UIElements.IStyle
     public static T SetBackgroundColor<T>(this T style, UnityEngine.UIElements.StyleColor value) where T : UnityEngine.UIElements.IStyle
     public static T SetBackgroundColor<T>(this T style, string value) where T : UnityEngine.UIElements.IStyle
     public static T SetBackgroundImage<T>(this T style, UnityEngine.Sprite value) where T : UnityEngine.UIElements.IStyle
@@ -544,8 +551,10 @@ Aspid.FastTools.UIElements.IStyleExtensions
     public static T SetBorderWidthX<T>(this T style, UnityEngine.UIElements.StyleFloat value) where T : UnityEngine.UIElements.IStyle
     public static T SetBorderWidthY<T>(this T style, UnityEngine.UIElements.StyleFloat value) where T : UnityEngine.UIElements.IStyle
     public static T SetBottom<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
+    public static T SetBoxShadow<T>(this T style, UnityEngine.UIElements.StyleBoxShadow value) where T : UnityEngine.UIElements.IStyle
     public static T SetColor<T>(this T style, UnityEngine.UIElements.StyleColor value) where T : UnityEngine.UIElements.IStyle
     public static T SetColor<T>(this T style, string value) where T : UnityEngine.UIElements.IStyle
+    public static T SetColumnGap<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetCursor<T>(this T style, UnityEngine.UIElements.StyleCursor value) where T : UnityEngine.UIElements.IStyle
     public static T SetDisplay<T>(this T style, UnityEngine.UIElements.DisplayStyle value) where T : UnityEngine.UIElements.IStyle
     public static T SetDisplay<T>(this T style, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.DisplayStyle> value) where T : UnityEngine.UIElements.IStyle
@@ -562,6 +571,8 @@ Aspid.FastTools.UIElements.IStyleExtensions
     public static T SetFlexWrap<T>(this T style, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Wrap> value) where T : UnityEngine.UIElements.IStyle
     public static T SetFlexWrap<T>(this T style, UnityEngine.UIElements.Wrap value) where T : UnityEngine.UIElements.IStyle
     public static T SetFontSize<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
+    public static T SetGap<T>(this T style, UnityEngine.UIElements.StyleLength row, UnityEngine.UIElements.StyleLength column) where T : UnityEngine.UIElements.IStyle
+    public static T SetGap<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetHeight<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetJustifyContent<T>(this T style, UnityEngine.UIElements.Justify value) where T : UnityEngine.UIElements.IStyle
     public static T SetJustifyContent<T>(this T style, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Justify> value) where T : UnityEngine.UIElements.IStyle
@@ -599,6 +610,7 @@ Aspid.FastTools.UIElements.IStyleExtensions
     public static T SetPosition<T>(this T style, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Position> value) where T : UnityEngine.UIElements.IStyle
     public static T SetRight<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetRotate<T>(this T style, UnityEngine.UIElements.StyleRotate value) where T : UnityEngine.UIElements.IStyle
+    public static T SetRowGap<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetScale<T>(this T style, UnityEngine.UIElements.StyleScale value) where T : UnityEngine.UIElements.IStyle
     public static T SetSize<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetSize<T>(this T style, UnityEngine.UIElements.StyleLength? width = null, UnityEngine.UIElements.StyleLength? height = null) where T : UnityEngine.UIElements.IStyle
@@ -651,6 +663,7 @@ Aspid.FastTools.UIElements.IStyleExtensions
     public static T SetWhiteSpace<T>(this T style, UnityEngine.UIElements.WhiteSpace value) where T : UnityEngine.UIElements.IStyle
     public static T SetWidth<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
     public static T SetWordSpacing<T>(this T style, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.IStyle
+    public static T SetZIndex<T>(this T style, UnityEngine.UIElements.StyleInt value) where T : UnityEngine.UIElements.IStyle
 
 Aspid.FastTools.UIElements.ITextEditionExtensions
     public static class ITextEditionExtensions
@@ -764,6 +777,7 @@ Aspid.FastTools.UIElements.ScrollViewExtensions
     public static T SetScrollDecelerationRate<T>(this T element, float value) where T : UnityEngine.UIElements.ScrollView
     public static T SetScrollOffset<T>(this T element, UnityEngine.Vector2 value) where T : UnityEngine.UIElements.ScrollView
     public static T SetTouchScrollBehavior<T>(this T element, UnityEngine.UIElements.ScrollView.TouchScrollBehavior value) where T : UnityEngine.UIElements.ScrollView
+    public static T SetTouchScrollDirection<T>(this T element, UnityEngine.UIElements.ScrollView.TouchScrollDirection value) where T : UnityEngine.UIElements.ScrollView
     public static T SetVerticalPageSize<T>(this T element, float value) where T : UnityEngine.UIElements.ScrollView
     public static T SetVerticalScrollerVisibility<T>(this T element, UnityEngine.UIElements.ScrollerVisibility value) where T : UnityEngine.UIElements.ScrollView
 
@@ -1319,7 +1333,14 @@ Aspid.FastTools.UIElements.VisualElementExtensions
     public static T SetAlignItems<T>(this T element, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Align> value) where T : UnityEngine.UIElements.VisualElement
     public static T SetAlignSelf<T>(this T element, UnityEngine.UIElements.Align value) where T : UnityEngine.UIElements.VisualElement
     public static T SetAlignSelf<T>(this T element, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Align> value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetAnimationDelay<T>(this T element, UnityEngine.UIElements.StyleList<float> value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetAnimationDirection<T>(this T element, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.AnimationDirection> value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetAnimationDuration<T>(this T element, UnityEngine.UIElements.StyleList<float> value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetAnimationIterationCount<T>(this T element, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.AnimationIterationCount> value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetAnimationNames<T>(this T element, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.UIAnimationClip> value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetAnimationPlayStates<T>(this T element, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.AnimationPlayState> value) where T : UnityEngine.UIElements.VisualElement
     public static T SetAspectRatio<T>(this T element, UnityEngine.UIElements.StyleRatio value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetBackdropFilter<T>(this T element, UnityEngine.UIElements.StyleList<UnityEngine.UIElements.FilterFunction> value) where T : UnityEngine.UIElements.VisualElement
     public static T SetBackgroundColor<T>(this T element, UnityEngine.UIElements.StyleColor value) where T : UnityEngine.UIElements.VisualElement
     public static T SetBackgroundColor<T>(this T element, string value) where T : UnityEngine.UIElements.VisualElement
     public static T SetBackgroundImage<T>(this T element, UnityEngine.Sprite value) where T : UnityEngine.UIElements.VisualElement
@@ -1366,8 +1387,10 @@ Aspid.FastTools.UIElements.VisualElementExtensions
     public static T SetBorderWidthX<T>(this T element, UnityEngine.UIElements.StyleFloat value) where T : UnityEngine.UIElements.VisualElement
     public static T SetBorderWidthY<T>(this T element, UnityEngine.UIElements.StyleFloat value) where T : UnityEngine.UIElements.VisualElement
     public static T SetBottom<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetBoxShadow<T>(this T element, UnityEngine.UIElements.StyleBoxShadow value) where T : UnityEngine.UIElements.VisualElement
     public static T SetColor<T>(this T element, UnityEngine.UIElements.StyleColor value) where T : UnityEngine.UIElements.VisualElement
     public static T SetColor<T>(this T element, string value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetColumnGap<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetCursor<T>(this T element, UnityEngine.UIElements.StyleCursor value) where T : UnityEngine.UIElements.VisualElement
     public static T SetDataSource<T>(this T element, object value) where T : UnityEngine.UIElements.VisualElement
     public static T SetDataSourcePath<T>(this T element, Unity.Properties.PropertyPath value) where T : UnityEngine.UIElements.VisualElement
@@ -1389,6 +1412,8 @@ Aspid.FastTools.UIElements.VisualElementExtensions
     public static T SetFlexWrap<T>(this T element, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Wrap> value) where T : UnityEngine.UIElements.VisualElement
     public static T SetFlexWrap<T>(this T element, UnityEngine.UIElements.Wrap value) where T : UnityEngine.UIElements.VisualElement
     public static T SetFontSize<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetGap<T>(this T element, UnityEngine.UIElements.StyleLength row, UnityEngine.UIElements.StyleLength column) where T : UnityEngine.UIElements.VisualElement
+    public static T SetGap<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetHeight<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetJustifyContent<T>(this T element, UnityEngine.UIElements.Justify value) where T : UnityEngine.UIElements.VisualElement
     public static T SetJustifyContent<T>(this T element, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Justify> value) where T : UnityEngine.UIElements.VisualElement
@@ -1429,6 +1454,7 @@ Aspid.FastTools.UIElements.VisualElementExtensions
     public static T SetPosition<T>(this T element, UnityEngine.UIElements.StyleEnum<UnityEngine.UIElements.Position> value) where T : UnityEngine.UIElements.VisualElement
     public static T SetRight<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetRotate<T>(this T element, UnityEngine.UIElements.StyleRotate value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetRowGap<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetScale<T>(this T element, UnityEngine.UIElements.StyleScale value) where T : UnityEngine.UIElements.VisualElement
     public static T SetSize<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetSize<T>(this T element, UnityEngine.UIElements.StyleLength? width = null, UnityEngine.UIElements.StyleLength? height = null) where T : UnityEngine.UIElements.VisualElement
@@ -1486,6 +1512,7 @@ Aspid.FastTools.UIElements.VisualElementExtensions
     public static T SetWhiteSpace<T>(this T element, UnityEngine.UIElements.WhiteSpace value) where T : UnityEngine.UIElements.VisualElement
     public static T SetWidth<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
     public static T SetWordSpacing<T>(this T element, UnityEngine.UIElements.StyleLength value) where T : UnityEngine.UIElements.VisualElement
+    public static T SetZIndex<T>(this T element, UnityEngine.UIElements.StyleInt value) where T : UnityEngine.UIElements.VisualElement
     public static T ToggleClass<T>(this T element, string className) where T : UnityEngine.UIElements.VisualElement
     public static T ToggleClassIf<T>(this T element, bool condition, string className) where T : UnityEngine.UIElements.VisualElement
     public static T ToggleClasses<T>(this T element, System.Collections.Generic.IEnumerable<string> classNames) where T : UnityEngine.UIElements.VisualElement

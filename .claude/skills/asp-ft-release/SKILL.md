@@ -165,9 +165,10 @@ fixed.
   the download otherwise. It lives only in the upload project: never commit it to the dev project manifest, where it
   would fail the package resolve of every clone without that entitlement. Do not use the old Asset Store Tools
   (`com.unity.asset-store-tools`): their "Local UPM Package" uploads a `.unitypackage` to the old portal.
-- **Editor: 2022.3.62f3**, the minimum of `package.json` and of the `ci.yml` matrix. The portal records the Editor
-  version of every uploaded package. An upload from the dev project (6000.6) can list buyers on older supported versions as
-  unsupported. Do not open the dev project in 2022.3.62f3: it is a 6000.6 project, and the downgrade rewrites its files.
+- **Editor version for uploads** is 2022.3.62f3, the package minimum and the first version in the `ci.yml` matrix.
+  The portal records the uploading Editor version and can report older supported versions as unsupported.
+  Open the dev project with the version in `Aspid.FastTools/ProjectSettings/ProjectVersion.txt` to avoid rewriting
+  its files in an older Editor.
 - **Upload project:** a new project on 2022.3.62f3.
   1. Check out the head of `chore/release-<version>` in a worktree, run `node scripts/package-changelog.mjs v<version>`
      there, and copy `Aspid.FastTools/Packages/tech.aspid.fasttools` into `Packages/tech.aspid.fasttools` of the

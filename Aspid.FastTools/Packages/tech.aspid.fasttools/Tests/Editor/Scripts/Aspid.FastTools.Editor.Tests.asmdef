@@ -41,6 +41,11 @@
             "name": "Unity",
             "expression": "6000.0.7f1",
             "define": "UNITY_6000_0_7F1_OR_NEWER"
+        },
+        {
+            "name": "Unity",
+            "expression": "6000.6.7f1",
+            "define": "UNITY_6000_6_7F1_OR_NEWER"
         }
     ],
     "noEngineReferences": false

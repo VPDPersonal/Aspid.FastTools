@@ -58,6 +58,9 @@ rootVisualElement.AddChild(new VisualElement()
 | `el.style.color = ...;` | `el.SetColor("#FFC24D")` or a `StyleColor` |
 | `el.style.backgroundImage = Resources.Load<Texture2D>("UI/Card");` | `el.SetBackgroundImageFromResources("UI/Card")` |
 | `el.style.backgroundImage = new StyleBackground(sprite);` | `el.SetBackgroundImage(sprite)` (also a `VectorImage`) |
+| `el.style.rowGap = 8; el.style.columnGap = 12;` | `el.SetGap(row: 8, column: 12)` (6000.7+, also `SetGap(8)`, `SetRowGap`, `SetColumnGap`) |
+| `el.style.zIndex = 1; el.style.boxShadow = shadow;` | `el.SetZIndex(1).SetBoxShadow(shadow)` (6000.7+) |
+| `el.style.backdropFilter = filters;` | `el.SetBackdropFilter(filters)` (6000.6+, URP screen-space panels) |
 | `el.AddToClassList("a"); el.EnableInClassList("b", on);` | `el.AddClass("a").EnableClass("b", on)` (also `ToggleClass`, `RemoveClass`) |
 | `el.AddToClassList("a"); el.AddToClassList("b");` | `el.AddClasses("a", "b")` (also `RemoveClasses`, `ToggleClasses`, `EnableClasses(on, "a", "b")`) |
 | `el.styleSheets.Add(sheet);` | `el.AddStyleSheet(sheet)`; several: `el.AddStyleSheets(baseSheet, themeSheet)` |
@@ -85,6 +88,12 @@ Editor (`Aspid.FastTools.UIElements.Editors`): `BindTo(serializedObject[, path])
 
 ## Pitfalls
 
+- Unity 6000.7+: `SetAnimationNames`, `SetAnimationDuration`, `SetAnimationDelay`, `SetAnimationDirection`,
+  `SetAnimationIterationCount` and `SetAnimationPlayStates` assign entire `StyleList<T>` values. Keep clip order
+  consistent across lists. Durations and delays are in seconds.
+- From Unity 6000.7, pass a gradient to the existing `SetBackgroundImage` overload with
+  `el.SetBackgroundImage(Background.FromGradient(gradient))`.
+- Use `TryGetByEnum` to parse a `CustomStyleProperty<string>`.
 - Unity's own `SetEnabled`, `Focus`, `AddManipulator`, `SetValueWithoutNotify`, `Init`, `MarkDirtyLayout` return
   `void` and end the chain; use the replacements above.
 - On a `Label`, `Button` or other `TextElement`, set the text with `SetTextSelf`. From Unity 6000.6, `SetText(string)`
@@ -144,3 +153,6 @@ Editor (`Aspid.FastTools.UIElements.Editors`): `BindTo(serializedObject[, path])
   Use a version guard for later APIs too: `SetUnityTextAutoSize` (6000.2); `SetAspectRatio`, `SetFilter`, `SetUnityMaterial`,
   `Add/RemoveOnCursorIndexChange`, `Add/RemoveOnSelectIndexChange` (6000.3); `SetHideSoftKeyboard`, `GUID` values and
   `GUIDField` setters (6000.4); the `SetTextSelf` overloads for numbers, spans, builders and arrays (6000.6).
+- Guard gap, stacking, box shadow and animation setters with `UNITY_6000_7_OR_NEWER`. For
+  `SetTouchScrollDirection` (Unity 6.6.7+), copy the Unity `versionDefines` entry for `UNITY_6000_6_7F1_OR_NEWER`
+  from `Runtime/Scripts/Aspid.FastTools.asmdef` into your own assembly and guard the call with that symbol.

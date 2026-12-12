@@ -34,6 +34,8 @@ log.SetTextSelf(buffer, start, length);  // a slice of a char[]
 
 While the element is not attached to a panel, they set a string instead: it allocates, and Unity logs no warning. A bare <code lang="csharp">null</code> does not compile on 6000.6; cast it: <code lang="csharp">SetTextSelf((string)null)</code>.
 
+From Unity 6000.6.7f1, use <code lang="csharp">scrollView.SetTouchScrollDirection(direction)</code> to set the touch scroll direction.
+
 The full list of extensions is in the [API reference](https://vpdpersonal.github.io/Aspid.FastTools/api/Aspid.FastTools.UIElements).
 
 > [!NOTE]
@@ -72,6 +74,40 @@ All of these methods have a variant with the suffix <code lang="csharp">If</code
 
 Other style methods follow the same pattern. See the [API reference](https://vpdpersonal.github.io/Aspid.FastTools/api/Aspid.FastTools.UIElements.VisualElementExtensions) for the full list.
 
+### Spacing, stacking and shadows
+
+From Unity 6.7 you can call these methods on the element or its <code lang="csharp">style</code>.
+
+| Call | Sets |
+|---|---|
+| <code lang="csharp">SetGap(8)</code> | 8 px between rows and between columns |
+| <code lang="csharp">SetGap(8, 12)</code> | 8 px between rows, 12 px between columns |
+| <code lang="csharp">SetRowGap(8)</code> | Only the row gap |
+| <code lang="csharp">SetColumnGap(12)</code> | Only the column gap |
+
+Chain the calls to raise the card above siblings with a z-index of zero and add a shadow.
+
+```csharp
+card.SetZIndex(1)
+    .SetBoxShadow(shadow);
+```
+
+To let USS control the stacking order again, call <code lang="csharp">card.SetZIndex(StyleKeyword.Null)</code>.
+
+### Animation clips
+
+From Unity 6.7, each call below replaces one list. Match the order of the settings to the clips. Durations and delays are in seconds.
+
+```csharp
+card.SetAnimationNames(clips)
+    .SetAnimationDuration(seconds)
+    .SetAnimationDelay(delays);
+```
+
+### Backdrop filters
+
+From Unity 6.6, <code lang="csharp">card.SetBackdropFilter(filters)</code> filters the area behind the card. The effect requires URP and a screen-space panel. To filter the card itself, use <code lang="csharp">card.SetFilter(filters)</code>.
+
 ### Colors from strings and assets from Resources
 
 | Before — Unity API | After — FastTools |
@@ -82,6 +118,8 @@ Other style methods follow the same pattern. See the [API reference](https://vpd
 <code lang="function">SetImage</code>, <code lang="function">SetSprite</code>, <code lang="function">SetVectorImage</code> and the style sheet methods also have a <code lang="csharp">…FromResources</code> variant.
 
 <code lang="function">SetBackgroundImage</code> also takes a <code lang="class-name">Sprite</code> or a <code lang="class-name">VectorImage</code>: <code lang="csharp">icon.SetBackgroundImage(sprite)</code>. To clear the background, pass <code lang="csharp">StyleKeyword.None</code>; a bare <code lang="csharp">null</code> does not compile.
+
+From Unity 6.7, pass a gradient with <code lang="csharp">card.SetBackgroundImage(Background.FromGradient(gradient))</code>.
 
 ### Bold and italic
 

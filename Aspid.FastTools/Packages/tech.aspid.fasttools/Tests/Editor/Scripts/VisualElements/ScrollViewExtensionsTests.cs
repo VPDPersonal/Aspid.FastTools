@@ -43,6 +43,25 @@ namespace Aspid.FastTools.Tests.Editors.VisualElements
             Assert.AreEqual(ScrollView.NestedInteractionKind.ForwardScrolling, scroll.nestedInteractionKind);
         }
 
+#if UNITY_6000_6_7F1_OR_NEWER
+        [TestCase(ScrollView.TouchScrollDirection.Natural)]
+        [TestCase(ScrollView.TouchScrollDirection.Inverted)]
+        public void SetTouchScrollDirection_ChangesDirectionAndReturnsScrollView(ScrollView.TouchScrollDirection direction)
+        {
+            var source = new ScrollView
+            {
+                touchScrollDirection = direction == ScrollView.TouchScrollDirection.Natural
+                    ? ScrollView.TouchScrollDirection.Inverted
+                    : ScrollView.TouchScrollDirection.Natural
+            };
+
+            ScrollView scroll = source.SetTouchScrollDirection(direction);
+
+            Assert.AreSame(source, scroll);
+            Assert.AreEqual(direction, scroll.touchScrollDirection);
+        }
+#endif
+
         [Test]
         public void SetElasticity_And_SetScrollDecelerationRate_ClampNegativeValuesToZero()
         {

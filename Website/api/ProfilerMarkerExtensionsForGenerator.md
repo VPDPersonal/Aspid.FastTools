@@ -31,7 +31,7 @@ Declared without a namespace, so code completion offers [`ProfilerMarkerExtensio
 
 ### Marker\<T\>\(T, int\) {#ProfilerMarkerExtensionsForGenerator_Marker__1___0_System_Int32_}
 
-Opens the [`ProfilerMarker`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Unity.Profiling.ProfilerMarker.html) of this call site, named <code>Type.Member (line)</code>.
+Opens the [`ProfilerMarker`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.Profiling.ProfilerMarker.html) of this call site, named <code>Type.Member (line)</code>.
 
 ```csharp
 public static ProfilerMarker.AutoScope Marker<T>(this T instance, int line = -1)
@@ -66,7 +66,7 @@ and analyzer <code>AFT0010</code> reports it.
 
 ### WithName\(in AutoScope, string\) {#ProfilerMarkerExtensionsForGenerator_WithName_Unity_Profiling_ProfilerMarker_AutoScope__System_String_}
 
-Names the [`ProfilerMarker`](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Unity.Profiling.ProfilerMarker.html) created for the preceding [`ProfilerMarkerExtensionsForGenerator.Marker<T>`](ProfilerMarkerExtensionsForGenerator.md#ProfilerMarkerExtensionsForGenerator_Marker__1___0_System_Int32_) call.
+Names the [`ProfilerMarker`](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Unity.Profiling.ProfilerMarker.html) created for the preceding [`ProfilerMarkerExtensionsForGenerator.Marker<T>`](ProfilerMarkerExtensionsForGenerator.md#ProfilerMarkerExtensionsForGenerator_Marker__1___0_System_Int32_) call.
 
 ```csharp
 public static ProfilerMarker.AutoScope WithName(this in ProfilerMarker.AutoScope marker, string name)

@@ -51,6 +51,7 @@ A save that resizes a list, and every save of a prefab, writes the list's missin
 |---|---|
 | You set a missing element to `<None>`, pick another class or paste over it | It stays replaced, also after a script reload. After **Edit → Undo** of that pick the next save keeps it |
 | You delete an element that sits among other missing or `<None>` elements | The saved file doesn't say which one went: the `<None>` elements and the first missing ones stay. The Console warns about the missing element left out and gives its index and `rid`, so you can take it from version control |
+| You move a missing element past a `<None>` element | Unity can save both slots as null. FastTools restores the missing data, but the two slots may trade places. Check their order after saving. |
 | You make several edits to the list between two saves | The data comes back, but in the most likely slot, which is not always the original one. The Console names the slot of every restored element and marks the least certain ones **slot guessed** |
 | Lists inside another reference or a nested class, loaded scenes, Prefab Mode | Not guarded |
 
