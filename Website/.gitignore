@@ -9,3 +9,6 @@ i18n/*/docusaurus-plugin-content-docs-changelog/current/
 docfx/projects/
 .serve-all.log
 .serve-all.port
+.serve-all.pid
+.api-generation-*/
+docfx/.api-generation-*.json

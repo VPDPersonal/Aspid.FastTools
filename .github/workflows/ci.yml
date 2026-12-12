@@ -79,6 +79,7 @@ jobs:
         with:
           sparse-checkout: |
             .github
+            .claude/skills/asp-ft-release/references
             scripts
             skills
             Aspid.FastTools/Packages/tech.aspid.fasttools
@@ -101,6 +102,7 @@ jobs:
         with:
           sparse-checkout: |
             .github/workflows
+            .claude/skills/asp-pr
             scripts
             Aspid.FastTools.Analyzers
             Aspid.FastTools/Packages/tech.aspid.fasttools
@@ -181,7 +183,7 @@ jobs:
             exit 1
           fi
 
-  # Every SKILL.md of the repository: frontmatter, `metadata.internal` outside skills/, AFT codes, namespaces.
+  # The shared skills link, locked files, frontmatter, consumer metadata, AFT codes and namespaces.
   # A PR that removes an analyzer code but touches no skill must still be checked against the skills.
   skills:
     name: SKILL.md files

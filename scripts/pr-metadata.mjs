@@ -1,4 +1,6 @@
 // The read-only title check and the default-branch labeler use the same title grammar.
+import { pathToFileURL } from 'node:url';
+
 const TYPES = new Map(Object.entries({
   feat: 'type: feature', fix: 'type: fix', perf: 'type: performance', refactor: 'type: refactor',
   docs: 'type: documentation', test: 'type: test', chore: 'type: chore', ci: 'type: ci', style: 'type: style',
@@ -75,4 +77,11 @@ export function labelChanges(title, filenames, current) {
     add: [...wanted].filter(label => !current.includes(label)),
     remove: current.filter(label => managed.has(label) && !wanted.has(label)),
   };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { errors } = parseTitle(process.argv[2] ?? '');
+  if (process.argv.length !== 3) errors.push('Usage: node scripts/pr-metadata.mjs "<title>"');
+  for (const error of errors) console.error(error);
+  if (errors.length) process.exitCode = 1;
 }

@@ -14,6 +14,7 @@ const PACKAGE_JSON = 'Aspid.FastTools/Packages/tech.aspid.fasttools/package.json
 const MATRIX = '.github/workflows/ci.yml';
 const MENTIONS = [
   'Aspid.FastTools/AGENTS.md',
+  '.claude/skills/asp-ft-release/references/asset-store.md',
   'Website/docs/README.md',
   'Website/docs/Images/status-badge-unity.svg',
   'Website/i18n/ru/docusaurus-plugin-content-docs/current/README.md',
@@ -42,7 +43,7 @@ function check(t, changes = {}) {
 test('files that all name the minimum of package.json pass', (t) => {
   const result = check(t);
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /minimum Unity 6000\.0\.53f1 is the same in 7 files/);
+  assert.match(result.stdout, /minimum Unity 6000\.0\.53f1 is the same in 8 files/);
 });
 
 test('a file that names another minimum is reported', (t) => {

@@ -2,12 +2,13 @@
 # Builds release players of the package on macOS and runs them: the manual "player builds" QA of
 # .github/ISSUE_TEMPLATE/release_checklist.yml in one command. The asp-ft-player-builds skill reads the result.
 #
-# Usage: scripts/player-builds.sh [--targets <list>] <project-dir> [unity-version]
+# Usage: scripts/player-builds.sh [--targets <list>] [--ios-build-only] <project-dir> [unity-version]
 #   --targets      comma-separated; default: mac-mono,mac-il2cpp-minimal,mac-il2cpp-high,ios-sim
 #                  mac-mono            StandaloneOSX, Mono, no stripping
 #                  mac-il2cpp-minimal  StandaloneOSX, IL2CPP, Managed Stripping Level Minimal
 #                  mac-il2cpp-high     StandaloneOSX, IL2CPP, Managed Stripping Level High
 #                  ios-sim             iOS Simulator (arm64), IL2CPP, High: Xcode project, xcodebuild, simctl run
+#   --ios-build-only  build the iOS app without running it. iOS Player QA remains pending.
 #   project-dir    must not exist or be empty; it gets the test project, Builds/ and Logs/.
 #   unity-version  default: the minimum, the first version of UNITY_VERSIONS in .github/workflows/ci.yml.
 #
@@ -24,8 +25,13 @@ if [ "${1:-}" = "--targets" ]; then
   TARGETS="${2:?--targets needs a list}"
   shift 2
 fi
+IOS_BUILD_ONLY=false
+if [ "${1:-}" = "--ios-build-only" ]; then
+  IOS_BUILD_ONLY=true
+  shift
+fi
 if [ $# -lt 1 ] || [ $# -gt 2 ]; then
-  echo "usage: $0 [--targets <list>] <project-dir> [unity-version]" >&2
+  echo "usage: $0 [--targets <list>] [--ios-build-only] <project-dir> [unity-version]" >&2
   exit 2
 fi
 
@@ -38,6 +44,10 @@ for target in "${requested[@]}"; do
       exit 2 ;;
   esac
 done
+if $IOS_BUILD_ONLY && [[ ",$TARGETS," != *,ios-sim,* ]]; then
+  echo "error: --ios-build-only needs the ios-sim target" >&2
+  exit 2
+fi
 
 if [ "$(uname -m)" != "arm64" ]; then
   echo "error: needs an Apple Silicon Mac: the players are built for arm64" >&2
@@ -95,7 +105,7 @@ for target in "${requested[@]}"; do
     SKIPPED+=("$target")
     echo "skip $target: needs the Unity module $module: unity install-modules --editor-version $VERSION --module $module" >&2
   elif [ "$target" = "ios-sim" ]; then
-    if xcrun simctl help >/dev/null 2>&1; then IOS+=("$target"); else SKIPPED+=("$target"); echo "skip $target: needs Xcode" >&2; fi
+    if xcodebuild -version >/dev/null 2>&1; then IOS+=("$target"); else SKIPPED+=("$target"); echo "skip $target: needs Xcode" >&2; fi
   else
     MAC+=("$target")
   fi
@@ -133,34 +143,18 @@ if [ ${#IOS[@]} -gt 0 ]; then
   fi
   app="$BUILDS/ios-sim-DerivedData/Build/Products/Release-iphonesimulator/$PRODUCT.app"
   if [ -d "$app" ]; then
-    # The first available iPhone; a booted one first. The simulator runs without its window.
-    read -r device state < <(xcrun simctl list devices available --json | python3 -c '
-import json, sys
-devices = [d for runtime in json.load(sys.stdin)["devices"].values() for d in runtime if d["name"].startswith("iPhone")]
-devices.sort(key=lambda d: d["state"] != "Booted")
-print(devices[0]["udid"], devices[0]["state"]) if devices else print("", "")')
-    if [ -n "$device" ]; then
-      # A failure here leaves ios-sim at no-run in the table instead of ending the script under set -e.
-      if [ "$state" = "Booted" ] || xcrun simctl boot "$device"; then
-        xcrun simctl bootstatus "$device" -b >/dev/null 2>&1 || true
-        if xcrun simctl install "$device" "$app"; then
-          run_with_timeout xcrun simctl launch --console-pty --terminate-running-process "$device" "$BUNDLE_ID" \
-            > "$LOGS/run-ios-sim.log" 2>&1 || true
-        else
-          echo "ios-sim: simctl install failed" >&2
-        fi
-        [ "$state" = "Booted" ] || xcrun simctl shutdown "$device" || true
-      else
-        echo "ios-sim: simctl boot failed" >&2
-      fi
-    else
-      echo "ios-sim: no available iPhone simulator" >&2
+    if $IOS_BUILD_ONLY; then
+      echo "ios-sim app: $app"
+    elif ! bash "$ROOT/scripts/run-player-simulator.sh" "$app" "$BUNDLE_ID" "$PLAYER_TIMEOUT" >"$LOGS/run-ios-sim.log" 2>&1; then
+      echo "ios-sim: simulator run failed, see $LOGS/run-ios-sim.log" >&2
+      simulator_failed=true
     fi
   fi
 fi
 
 # The table: one row per requested target.
 status=0
+if [ "${simulator_failed:-false}" = true ]; then status=1; fi
 printf '%-20s %-10s %-9s %-10s %-9s %s\n' TARGET BUILD ERR/WARN AOTCHECK PROFILER "REFERENCE MISSING"
 for target in "${requested[@]}"; do
   if [[ " ${SKIPPED[*]+"${SKIPPED[*]}"} " == *" $target "* ]]; then
@@ -179,10 +173,22 @@ for target in "${requested[@]}"; do
     result="xcodebuild-failed"
   fi
 
-  if grep -q 'AOTCHECK DONE' "$log" 2>/dev/null; then
-    required="$(grep -c 'AOTCHECK required .* ok ' "$log" || true)"
-    required_total="$(grep -c 'AOTCHECK required ' "$log" || true)"
-    aotcheck="$required/$required_total"
+  if [ "$target" = "ios-sim" ] && $IOS_BUILD_ONLY; then
+    if [ "$result" != "Succeeded" ] || [ ! -d "$app" ]; then status=1; fi
+    printf '%-20s %-10s %-9s %-10s %-9s %s\n' "$target" "$result" "$counts" "pending" "-" "-"
+    continue
+  fi
+
+  need_plain=0
+  case "$target" in mac-mono | mac-il2cpp-minimal) need_plain=1 ;; esac
+  aotcheck=no-run
+  aot_status=1
+  if [ -f "$log" ]; then
+    aot_status=0
+    aotcheck="$(awk -v need_plain="$need_plain" -f "$ROOT/scripts/player-aotcheck.awk" "$log")" || aot_status=$?
+  fi
+
+  if [ "$aotcheck" != no-run ]; then
     profiler="$(sed -n 's/.*AOTCHECK profiler=\([a-z]*\) debug=.*/\1/p' "$log" | head -n 1)"
     # The simulator uses a debug engine even for a release build. Check the build report on every target.
     options="$(cut -f5 <<< "$row")"
@@ -194,12 +200,12 @@ for target in "${requested[@]}"; do
     profiler="$profiler dev=$development"
     reference="$(sed -n 's/.*AOTCHECK reference \([A-Za-z]*\) MISSING.*/\1/p' "$log" | sort -u | paste -sd, -)"
   else
-    required=0; required_total=1; aotcheck="no-run"; profiler="-"; reference="-"
+    profiler="-"; reference="-"
   fi
 
   printf '%-20s %-10s %-9s %-10s %-9s %s\n' "$target" "$result" "$counts" "$aotcheck" "$profiler" "${reference:-none}"
 
-  if [ "$result" != "Succeeded" ] || [ "$required" != "$required_total" ] || [ "$profiler" != "off dev=off" ]; then
+  if [ "$result" != "Succeeded" ] || [ "$aot_status" -ne 0 ] || [ "$profiler" != "off dev=off" ]; then
     status=1
   fi
 done

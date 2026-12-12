@@ -10,10 +10,11 @@ add their own rules in the asp-ft-samples skill.
 
 ## File
 
-- `using` directives above the namespace, sorted by ascending line length.
+- Sort `using` directives by ascending line length.
 - `// ReSharper disable once CheckNamespace` on the line above the namespace.
-- Namespaces are block-scoped in Unity code and file-scoped in the generators and analyzers.
-- One top-level type per file, named after the file.
+- Name each file after its single top-level type. Partial files may add a purpose suffix such as `.Uxml.cs`,
+  `.Unity.cs`, `.Dotnet.cs` or an extension family name. Test fixtures may keep small fixture-specific helper
+  types in the same file. Keep the exact type filename in `Samples~`.
 
 ## Member order
 
@@ -64,4 +65,5 @@ Within a group, order declarations by ascending line length.
 - No comments, except where code is hard to follow without one: non-obvious algorithms, workarounds, `unsafe`, Burst.
   They explain why, in English.
 - Config files get short section headers only.
-- Public package API has XML docs: `<summary>`, `<param>`, `<returns>`, `<see cref/>`. Nothing else does.
+- Document public package API with `<summary>`, `<param>`, `<returns>` and `<see cref/>` as applicable.
+  Outside the API, reserve XML docs for non-obvious test invariants and developer tooling. Samples omit them.

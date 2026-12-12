@@ -2,14 +2,22 @@
 
 Unity package `tech.aspid.fasttools` (`Aspid.FastTools/Packages/tech.aspid.fasttools/`) plus two standalone .NET solutions,
 `Aspid.FastTools.Generators/` and `Aspid.FastTools.Analyzers/`, whose DLLs are committed into the package, and
-Agent Skills for projects that consume the package in `skills/`. The rules of each area are in the `AGENTS.md` of
-`Aspid.FastTools/` (Unity project and package), `Aspid.FastTools.Generators/`, `Aspid.FastTools.Analyzers/` and
-`Website/`.
+Agent Skills for projects that consume the package in `skills/`. Before editing, read the instructions for every affected area:
+
+- [Unity project and package](Aspid.FastTools/AGENTS.md), including `DotnetTests/`.
+- [Generators](Aspid.FastTools.Generators/AGENTS.md) and [analyzers](Aspid.FastTools.Analyzers/AGENTS.md).
+  Read both for shared Roslyn sources such as `MarkerCallRules.cs`.
+- [Website](Website/AGENTS.md), including the root README and changelog.
 
 ## Rules
 
-- Bump the version only with `scripts/set-version.sh <version>`. `/asp-ft-release <version>` runs the whole release,
-  the Asset Store upload included.
+- Bump versions only with `scripts/set-version.sh <version>`. `/asp-ft-release <version>` prepares the PR and
+  verifies publication. For Stable the user uploads and publishes on the Asset Store before merging.
+  Tag the merged commit only after explicit confirmation.
+- Before untracking a file, inspect `git diff --cached`. Isolate the removal in a temporary index if other
+  changes are staged. Never commit the entire index for a single removal unless it contains only that removal.
+- Use [the project PR rules](.claude/asp-pr.md) for titles and labels. Ready changes draft status only.
+  Merge requires a separate request.
 - In `.claude/settings.json` allow only commands that cannot run code or read the environment; put the rest in
   `.claude/settings.local.json`.
 

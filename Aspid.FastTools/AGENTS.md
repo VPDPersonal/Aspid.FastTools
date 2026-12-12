@@ -11,11 +11,13 @@ The dev project; the package is in `Packages/tech.aspid.fasttools/`.
 
 ## Rules
 
-- The manual fixtures are in `Assets/DevTests~`, which Unity does not import. **Tools > Aspid > FastTools > Import
-  DevTests** (`Assets/DevTools`) links them in as `Assets/DevTests` for a manual test or a docs capture and unlinks
-  them on the next click; in a batch Editor, `ln -s DevTests~ Assets/DevTests` does the same. Edit them through either
-  path and commit `Assets/DevTests~`. Never delete `Assets/DevTests` from the Project window: Unity deletes the files
-  behind the link. `Assets/DevTools` (the menu and the `unity command fasttools sr_gate` command) is always imported.
+- For internal UI Toolkit components, read [asp-ft-editor-component](../.claude/skills/asp-ft-editor-component/SKILL.md).
+- **Tools → Aspid 🐍 → FastTools → Import DevTests** toggles a link from `Assets/DevTests` to the hidden
+  `Assets/DevTests~` fixtures and writes the folder's stable GUID to `Assets/DevTests.meta`.
+  From `Aspid.FastTools/` on macOS or Linux, `ln -s DevTests~ Assets/DevTests` creates only the link for batch
+  runs. Use the [menu](Assets/DevTools/Editor/DevTestsMenu.cs) when the GUID matters or on Windows (junction).
+  Commit the originals under `Assets/DevTests~`. Never delete the link from the Project window because Unity
+  deletes the files behind it. `Assets/DevTools` and `unity command fasttools sr_gate` are always available.
 - Tests of the samples go in `Assets/SampleTests~`, not in the package's `Tests/`: they check this repository's
   `Samples~` and would ship to every user. Unity does not import the folder here; `scripts/make-unity-test-project.sh`
   copies it into the test project next to the imported samples, so CI and local runs pick it up.
@@ -49,6 +51,6 @@ From the repository root:
 - EditMode tests on any Unity version: `scripts/make-unity-test-project.sh <dir> [unity-version]`; its header shows
   the `-runTests` command.
 - Release players on macOS (Mono, IL2CPP, iOS Simulator) with the `SerializableType` and `ENABLE_PROFILER` check:
-  `scripts/player-builds.sh <dir> [unity-version]`, read by the `asp-ft-player-builds` skill.
+  follow [asp-ft-player-builds](../.claude/skills/asp-ft-player-builds/SKILL.md) for target selection and simulator isolation.
 - YAML engine: `dotnet test DotnetTests/Yaml`.
 - Type resolver: `dotnet test DotnetTests/Types`.

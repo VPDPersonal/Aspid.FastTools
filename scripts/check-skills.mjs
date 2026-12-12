@@ -1,4 +1,4 @@
-// Check every SKILL.md of the repository:
+// Check the shared installation and every SKILL.md of the repository:
 // - the frontmatter, with a strict YAML parser, as the skills installer and the agents read it;
 // - no `internal` mark on a consumer skill: `npx skills add` skips such a skill;
 // - the analyzer codes (AFT0001) that the skills mention: each one must be reported by an analyzer;
@@ -11,6 +11,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
+import { checkInstallation } from './skill-installation.mjs';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -33,6 +34,8 @@ const files = (...pathspec) =>
   execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...pathspec], { encoding: 'utf8' })
     .split('\0')
     .filter(file => file && existsSync(file));
+
+checkInstallation(process.cwd(), fail);
 
 const skillFiles = files(':(glob)**/SKILL.md');
 

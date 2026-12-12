@@ -60,3 +60,27 @@ test('a release missing from one changelog is reported', () => {
   const problems = compareChangelogs(changelog, changelogRu.replace(/\n## \[1\.0\.0\][\s\S]*?- Четыре\.\n/, ''));
   assert.match(problems[0], /changelog headings: 5 in English, 3 in Russian/);
 });
+
+const table = (body, first = 'Unity', second = 'FastTools') =>
+  `| ${first} | ${second} |\n| --- | --- |\n| <pre lang="csharp"><code>${body}</code></pre> | <pre lang="csharp"><code>New();</code></pre> |`;
+const comparePages = (source, twin) => compare(outline(source, `${doc}/test.md`), outline(twin, `${ruDoc}/test.md`));
+
+test('compares C# in the portable before-and-after HTML tables', () => {
+  const source = table('Run();&#10;// Run again&#10;Send();');
+  assert.deepEqual(comparePages(source, table('Run();&#xA;// Повторите&#10;Send();', 'До', 'После')), []);
+  assert.match(comparePages(source, table('Run();&#10;// Повторите&#10;Stop();'))[0], /^code blocks #1 differs/);
+});
+
+test('compares inline C# and allows reordered examples and translated labels', () => {
+  const source = 'Use <code lang="csharp">Find&lt;Item&gt;()</code> or <code lang="csharp">Run()</code>. <code lang="string">Agent.Move (line)</code>';
+  const matching = 'Вызовите <code lang="csharp">Run()</code> или <code lang="csharp">Find&#60;Item&#62;()</code>. <code lang="string">Agent.Move (строка)</code>';
+  assert.deepEqual(comparePages(source, matching), []);
+  assert.match(comparePages(source, matching.replace('Find', 'Fetch'))[0], /^inline code examples #1 differs/);
+});
+
+test('disregards language-marked text blocks and retains same-page anchor exceptions', () => {
+  assert.deepEqual(comparePages(
+    'See [usage](#usage).\n\n```text\nWrite a prompt\n```\n',
+    'См. [применение](#применение).\n\n```text\nНапишите запрос\n```\n',
+  ), []);
+});

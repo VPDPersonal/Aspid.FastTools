@@ -12,6 +12,7 @@ const PACKAGE_JSON = 'Aspid.FastTools/Packages/tech.aspid.fasttools/package.json
 // second mention left on the old value fails too.
 const MENTIONS = [
   'Aspid.FastTools/AGENTS.md',
+  '.claude/skills/asp-ft-release/references/asset-store.md',
   'Website/docs/README.md',
   'Website/docs/Images/status-badge-unity.svg',
   'Website/i18n/ru/docusaurus-plugin-content-docs/current/README.md',

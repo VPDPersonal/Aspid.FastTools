@@ -2,6 +2,9 @@
 
 Checked by `.github/workflows/pr-checks.yml`; keep this file, the Pull request section of `.github/CONTRIBUTING.md` and the title hint in `.github/PULL_REQUEST_TEMPLATE.md` in sync with it.
 
+- Check the final title with `node scripts/pr-metadata.mjs '<title>'`, which calls the same `parseTitle` as CI.
+  Branch prefixes `build/` and `revert/` do not imply valid PR types. Choose a supported type for the actual change.
+  Release branches keep `chore/release-<version>`, including the dots in the version.
 - Types: `feat` `fix` `perf` `refactor` `docs` `test` `chore` `ci` `style`.
 - Scopes (or none): `types` `ids` `enums` `serialize-references` `profiler-markers` `visual-elements` `serialized-property` · `runtime` `editor` `generators` `analyzers` `samples` `package` · `website` `docs` `changelog` `release` `ci` `github` `skills` `claude` `deps`.
 - CI sets `type:*` and `breaking-change` from the title and `area:*` from the paths, and removes the ones that no longer apply; do not pass them.
@@ -25,20 +28,3 @@ Checked by `.github/workflows/pr-checks.yml`; keep this file, the Pull request s
   `unity-quick` cancels the running CI and starts it again, so decide on it at `gh pr create`: added later, it
   restarts the jobs that are already halfway. Another label reruns the cheap checks after the running CI ends and
   skips the Unity tests that passed there.
-
-## Review
-
-Request a Claude review with an `@claude` comment. The review rules and verdict format are in `.github/claude-review.md`.
-
-Logic paths:
-
-- package: `Aspid.FastTools/Packages/tech.aspid.fasttools/` (except `README.md`), `Aspid.FastTools/Packages/manifest.json`,
-  `Aspid.FastTools/Packages/packages-lock.json`, `Aspid.FastTools/Assets/DevTests~/`,
-  `Aspid.FastTools/Assets/DevTools/`;
-- .NET: `Aspid.FastTools.Generators/`, `Aspid.FastTools.Analyzers/`, `DotnetTests/Yaml/`,
-  `DotnetTests/Types/`, `global.json`;
-- site: `Website/` except `docs/`, `i18n/`, `tutorials/`, `api/`, `static/`, `media/`;
-- CI: `scripts/`, `.github/workflows/`, `.github/claude-review.md`.
-
-Other paths are text: `Website/docs/`, `Website/i18n/`, `Website/tutorials/`, `Website/media/`, `skills/`, other `*.md`.
-A fix there needs no re-review.

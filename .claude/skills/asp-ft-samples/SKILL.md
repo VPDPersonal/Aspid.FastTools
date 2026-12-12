@@ -6,8 +6,13 @@ description: "Rules for the package samples in Samples~ - what a sample contains
 # Samples
 
 `Samples~` is code a newcomer reads, not package API. These rules come on top of the asp-ft-code-style skill and win
-where the two differ. `node scripts/check-samples.mjs` checks the comment, namespace, folder and scene rules; the rest
-needs a review.
+where the two differ.
+
+Before adding a sample, budget at most 450 C# lines and one description sentence of at most 200 characters
+before the tutorial link. Follow [Adding a sample](../docs-site/references/tutorials.md#adding-a-sample)
+for package registration, the gallery and both tutorial locales. Put tests in
+[`Aspid.FastTools/Assets/SampleTests~`](../../../Aspid.FastTools/AGENTS.md#rules).
+Run [`node scripts/check-samples.mjs`](../../../scripts/check-samples.mjs) for metadata, code, USS, art and scenes.
 
 ## Code
 
@@ -21,7 +26,7 @@ needs a review.
 
 - Each asmdef sets `rootNamespace`. Its `.cs` files sit in `Scripts/` (an editor asmdef in `Scripts/Editor/`); a
   subfolder of `Scripts/` groups related types and adds its name to the namespace: `Types/Scripts/Enemies/` holds
-  `Aspid.FastTools.Samples.Types.Enemies`. Scenes go in `Scenes/`, assets in `Data/`, style sheets in `Styles/`, and
+  `Aspid.FastTools.Samples.Types.Enemies`. Scenes go in `Scenes/`, prefabs in `Prefabs/`, assets in `Data/`, style sheets in `Styles/`, and
   the visuals in `Materials/`, `Shaders/` (the sample's own `Studio` shader) and `Fonts/` with their licences.
 
 ## Scenes and assets
